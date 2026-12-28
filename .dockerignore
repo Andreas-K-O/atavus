@@ -6,6 +6,8 @@
 !tsconfig.base.json
 !LICENSE
 !NOTICE
+!compose.yaml
+!docker/compose.yaml
 !apps/api
 !apps/web
 !apps/desktop/src

@@ -16,6 +16,7 @@ packages/gramps/   Gramps XML / .gpkg import and export
 packages/layout/   focus-centred tree layout (pure logic)
 packages/treeview/ the interactive tree (pan, zoom, expand), no framework
 packages/geo/      the offline map: positions, countries, what is drawn
+docker/            compose.yaml for the ready-made image, and try.mjs, which tries a finished one
 languages/         every text of the program (atavus.pot) and the translations
 docs/              DATA-MODEL.md: how records and links are stored; DOCKER.md; LANGUAGES.md; ROADMAP.md
 private-test/      your real trees and photos: never committed (git-ignored)
@@ -65,6 +66,10 @@ installing anything, in `release/Atavus`: the server, and Electron for a window 
 (`apps/desktop`). It fetches Electron the first time, and ends by trying the server inside it.
 The user's trees are in a folder they choose the first time (`apps/desktop/src/home.ts`); set
 `ATAVUS_DATA` to another folder to try it without being asked. Made for Windows; Linux isn't tried yet.
+
+The ready-made Docker image is built by GitHub (`.github/workflows/docker.yml`), for ordinary
+PCs and ARM. A tag such as `v1.2.3` makes that version and `latest`; started by hand it makes
+`edge`. It is published only if all tests pass and the image works on both.
 
 Electron has a browser in it, which needs its security updates: raise its version in
 `apps/desktop/package.json` before each release, and at least every other month.

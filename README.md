@@ -152,11 +152,12 @@ you type in a single name.
 
 ### On a home server, or any computer with Docker
 
-You need [Docker](https://docs.docker.com/get-started/get-docker/) with Compose,
-and a copy of this repository. In its folder:
+You need [Docker](https://docs.docker.com/get-started/get-docker/) with Compose. It
+works on ordinary computers and on ARM, such as a Raspberry Pi with a 64-bit system.
+Put [compose.yaml](docker/compose.yaml) in a folder of its own, and there:
 
 ```
-docker compose up -d --build
+docker compose up -d
 ```
 
 Open <http://localhost:5181> and **make your account right away**: the first one

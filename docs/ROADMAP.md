@@ -7,7 +7,6 @@ promise, and there are no dates.
 ## Next
 
 - A version for Linux. The Windows program is written with it in mind, but it has not been tried there yet
-- A ready-made Docker image, also for ARM
 - Leaving out a single fact when bringing in a relative's file
 - Guides for connecting more AI apps
 

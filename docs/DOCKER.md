@@ -10,10 +10,14 @@ server, no reverse proxy and no login service.
 
 ## Start
 
-You need Docker with Compose, and this repository on the machine.
+You need Docker with Compose, on an ordinary PC or server or on ARM, such as a
+Raspberry Pi with a 64-bit system. Make a folder for it, and put
+[compose.yaml](../docker/compose.yaml) in it:
 
 ```
-docker compose up -d --build
+mkdir atavus && cd atavus
+curl -fLO https://raw.githubusercontent.com/Andreas-K-O/atavus/main/docker/compose.yaml
+docker compose up -d
 ```
 
 Open `http://<the machine>:5181` and make your account. Start a tree there, look at the example
@@ -24,7 +28,20 @@ Settings go in a file `.env` beside `compose.yaml`:
 ```
 ATAVUS_PORT=5181        # the port to open it on
 TZ=Europe/London      # your time zone, for the names of exports
+ATAVUS_VERSION=latest   # or one version, such as 0.1.0-test.11, to stay on it
 ```
+
+### From the code
+
+To build it yourself, get this repository, and in its folder:
+
+```
+docker compose up -d --build
+```
+
+Both keep the trees in the same place, so you can go from one to the other: stop
+the first with `docker compose down` in its folder, then start the other. If you have a
+`.env` or `compose.override.yaml`, copy them along.
 
 ## Who may come in
 
@@ -182,9 +199,13 @@ while the program runs.
 ## Updating
 
 ```
-git pull
-docker compose up -d --build
+docker compose pull
+docker compose up -d
 ```
+
+Built from the code: `git pull`, then `docker compose up -d --build`. Your trees stay
+where they are. An older version may not be able to open a tree that a newer one has
+used, so keep a second copy before you update.
 
 ## Behind a reverse proxy
 

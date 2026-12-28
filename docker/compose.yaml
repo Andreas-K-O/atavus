@@ -1,0 +1,51 @@
+# Atavus, ready made. Put this file in a folder of its own, and there: docker compose up -d
+# Then open http://<this machine>:5181. To update: docker compose pull, then up -d again.
+# More at https://github.com/Andreas-K-O/atavus/blob/main/docs/DOCKER.md
+#
+# The first person to open it makes the owner's account, so do that right away.
+# Over the internet use a VPN, or https through a reverse proxy.
+
+services:
+  atavus:
+    image: ghcr.io/andreas-k-o/atavus:${ATAVUS_VERSION:-latest}
+    container_name: atavus
+    init: true
+    restart: unless-stopped
+    ports:
+      - "${ATAVUS_PORT:-5181}:5181"
+    environment:
+      TZ: ${TZ:-UTC}
+      # All of these are optional; DOCKER.md, above, says what they do.
+      ATAVUS_LOGIN: ${ATAVUS_LOGIN:-on}
+      ATAVUS_URL: ${ATAVUS_URL:-}
+      ATAVUS_TRUST_PROXY: ${ATAVUS_TRUST_PROXY:-}
+      ATAVUS_OIDC_ISSUER: ${ATAVUS_OIDC_ISSUER:-}
+      ATAVUS_OIDC_CLIENT_ID: ${ATAVUS_OIDC_CLIENT_ID:-}
+      ATAVUS_OIDC_CLIENT_SECRET: ${ATAVUS_OIDC_CLIENT_SECRET:-}
+      ATAVUS_OIDC_NAME: ${ATAVUS_OIDC_NAME:-}
+      ATAVUS_OIDC_OWNERS: ${ATAVUS_OIDC_OWNERS:-}
+      ATAVUS_OIDC_EDITORS: ${ATAVUS_OIDC_EDITORS:-}
+      ATAVUS_OIDC_VIEWERS: ${ATAVUS_OIDC_VIEWERS:-}
+      # telling people about suggestions by e-mail (optional; see DOCKER.md, above)
+      ATAVUS_MAIL_HOST: ${ATAVUS_MAIL_HOST:-}
+      ATAVUS_MAIL_PORT: ${ATAVUS_MAIL_PORT:-}
+      ATAVUS_MAIL_USER: ${ATAVUS_MAIL_USER:-}
+      ATAVUS_MAIL_PASSWORD: ${ATAVUS_MAIL_PASSWORD:-}
+      ATAVUS_MAIL_FROM: ${ATAVUS_MAIL_FROM:-}
+    volumes:
+      # The trees, photos and place lists. On a disk in this machine, never on a
+      # network share: a database can be damaged there.
+      - atavus-data:/data
+      # For second copies: a folder on another machine or disk. Then choose
+      # /backups/<name> under Settings > Backups in the app.
+      # - /mnt/nas/family-tree:/backups
+    # a last backup is made when it stops, and that may take a moment
+    stop_grace_period: 1m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+volumes:
+  atavus-data:
+    name: atavus-data
