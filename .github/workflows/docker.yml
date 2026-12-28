@@ -37,7 +37,7 @@ jobs:
       - name: Types and tests
         # some tests are about files that have no business in an image: those are lent to them
         run: |
-          lend=(); for f in Dockerfile .dockerignore compose.yaml docker/compose.yaml; do lend+=(-v "$PWD/$f:/app/$f:ro"); done
+          lend=(); for f in Dockerfile .dockerignore compose.yaml docker/compose.yaml README.md; do lend+=(-v "$PWD/$f:/app/$f:ro"); done
           docker run --rm "${lend[@]}" atavus:build sh -c "pnpm typecheck && pnpm test"
       - name: Build the image
         run: docker buildx build --load -t atavus:try .

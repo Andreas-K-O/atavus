@@ -154,11 +154,36 @@ you type in a single name.
 
 You need [Docker](https://docs.docker.com/get-started/get-docker/) with Compose. It
 works on ordinary computers and on ARM, such as a Raspberry Pi with a 64-bit system.
-Put [compose.yaml](docker/compose.yaml) in a folder of its own, and there:
+Make a folder, and in it a file called `compose.yaml`:
+
+```yaml
+services:
+  atavus:
+    image: ghcr.io/andreas-k-o/atavus:latest
+    container_name: atavus
+    init: true
+    restart: unless-stopped
+    ports:
+      - "5181:5181"
+    environment:
+      TZ: Europe/London   # your time zone
+    volumes:
+      - atavus-data:/data
+    stop_grace_period: 1m
+
+volumes:
+  atavus-data:
+    name: atavus-data
+```
+
+Then, in that folder:
 
 ```
 docker compose up -d
 ```
+
+There is also [one with every setting](docker/compose.yaml), such as signing in through
+another service and e-mail; the trees are kept in the same place with both.
 
 Open <http://localhost:5181> and **make your account right away**: the first one
 there becomes the owner. Before you let others in, read
