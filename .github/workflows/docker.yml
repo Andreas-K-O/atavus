@@ -35,7 +35,10 @@ jobs:
       - name: Build what the tests run in
         run: docker buildx build --target build --load -t atavus:build .
       - name: Types and tests
-        run: docker run --rm atavus:build sh -c "pnpm typecheck && pnpm test"
+        # some tests are about files that have no business in an image: those are lent to them
+        run: |
+          lend=(); for f in Dockerfile .dockerignore compose.yaml docker/compose.yaml; do lend+=(-v "$PWD/$f:/app/$f:ro"); done
+          docker run --rm "${lend[@]}" atavus:build sh -c "pnpm typecheck && pnpm test"
       - name: Build the image
         run: docker buildx build --load -t atavus:try .
       - name: Try the image
