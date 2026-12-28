@@ -150,6 +150,26 @@ the keyboard alone and is made to work with screen readers.
 There is a made-up example family to play with so you can look around before
 you type in a single name.
 
+### On Windows (test version)
+
+Atavus opens in its own window, like any other program.
+
+1. Download `Atavus-Windows.zip` from the newest version under
+   [Releases](../../releases).
+2. Unpack all of it to a folder, for example in Documents.
+3. Double-click `Atavus.exe`.
+
+The first time, it asks where to keep your trees and photos and suggests
+`C:\Users\<you>\Atavus`. Moving to another computer means copying that one folder.
+
+To update, unpack the newer version to a new folder. Your trees are not in the program's
+folder, so the old one can be deleted.
+
+Windows may warn that it doesn't know the program because it isn't signed yet:
+"More info", then "Run anyway". It is a test version, so keep your old program
+and files until you are sure of this one. To build it yourself, see
+[docs/DEVELOPING.md](docs/DEVELOPING.md).
+
 ### On a home server or any computer with Docker
 
 You need [Docker](https://docs.docker.com/get-started/get-docker/) with Compose. It
@@ -188,24 +208,6 @@ another service and e-mail; the trees are kept in the same place with both.
 Open <http://localhost:5181> and **make your account right away**: the first one
 there becomes the owner. Before you let others in, read
 [docs/DOCKER.md](docs/DOCKER.md): accounts, https, backups and updates.
-
-### On Windows without installing (test version)
-
-A folder with an `Atavus.exe`: double-click it and the program opens in its
-own window; no browser is needed. The first time, it asks where to keep your trees and photos and suggests
-`C:\Users\<you>\Atavus`. Moving to another computer means copying that one folder.
-
-1. Download `Atavus-Windows.zip` from the newest version under
-   [Releases](../../releases).
-2. Unpack all of it to a folder, for example in Documents.
-3. Double-click `Atavus.exe`.
-
-A newer version goes in a new folder, and the old one can be deleted: your trees are not in it.
-
-Windows may warn that it doesn't know the program because it isn't signed yet:
-"More info", then "Run anyway". It is a test version, so keep your old program
-and files until you are sure of this one. To make the folder yourself, see
-[docs/DEVELOPING.md](docs/DEVELOPING.md).
 
 ## Moving from another program
 
