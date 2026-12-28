@@ -56,23 +56,23 @@ instead of `pnpm dev:api`.
 
 The connection for AI apps (MCP) is in `apps/api/src/assistants/`: `tools.ts` is the
 one list of what they can ask, `mcp.ts` the protocol, `extension.ts` the file for
-Claude Desktop. To add a tool, add it to that list, and a line to the test.
+Claude Desktop. To add a tool, add it to that list and a line to the test.
 
 For a single program without Vite: `pnpm build`, then `pnpm start` serves the
 app and the API together on port 5181.
 
 `pnpm portable` makes the program for a computer of one's own, which runs without
 installing anything, in `release/Atavus`: the server, and Electron for a window of its own
-(`apps/desktop`). It fetches Electron the first time, and ends by trying the server inside it.
+(`apps/desktop`). It fetches Electron the first time and ends by trying the server inside it.
 The user's trees are in a folder they choose the first time (`apps/desktop/src/home.ts`); set
 `ATAVUS_DATA` to another folder to try it without being asked. Made for Windows; Linux isn't tried yet.
 
-The ready-made Docker image is built by GitHub (`.github/workflows/docker.yml`), for ordinary
+The ready-made Docker image is built by GitHub (`.github/workflows/docker.yml`) for ordinary
 PCs and ARM. A tag such as `v1.2.3` makes that version and `latest`; started by hand it makes
 `edge`. It is published only if all tests pass and the image works on both.
 
 Electron has a browser in it, which needs its security updates: raise its version in
-`apps/desktop/package.json` before each release, and at least every other month.
+`apps/desktop/package.json` before each release and at least every other month.
 
 The spike (`pnpm spike`) is the older prototype; it opens a GEDCOM in the
 browser only, nothing is uploaded.

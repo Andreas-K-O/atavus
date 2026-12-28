@@ -10,8 +10,8 @@ server, no reverse proxy and no login service.
 
 ## Start
 
-You need Docker with Compose, on an ordinary PC or server or on ARM, such as a
-Raspberry Pi with a 64-bit system. Make a folder for it, and put
+You need Docker with Compose on an ordinary PC or server or on ARM, such as a
+Raspberry Pi with a 64-bit system. Make a folder for it and put
 [compose.yaml](../docker/compose.yaml) in it:
 
 ```
@@ -33,20 +33,20 @@ ATAVUS_VERSION=latest   # or one version, such as 0.1.0-test.11, to stay on it
 
 ### From the code
 
-To build it yourself, get this repository, and in its folder:
+To build it yourself, get this repository and in its folder:
 
 ```
 docker compose up -d --build
 ```
 
 Both keep the trees in the same place, so you can go from one to the other: stop
-the first with `docker compose down` in its folder, then start the other. If you have a
+the first with `docker compose down` in its folder then start the other. If you have a
 `.env` or `compose.override.yaml`, copy them along.
 
 ## Who may come in
 
 Everyone has an account of their own. In the app, Settings › People and access:
-make a link for someone, choose what they may do, and send them the link. They
+make a link for someone, choose what they may do and send them the link. They
 choose their own user name and password. A link works once, for seven days.
 
 | | |
@@ -56,7 +56,7 @@ choose their own user name and password. A link works once, for seven days.
 | Owner | everything: also backups, making and removing trees, and who may come in |
 
 "Can look" and "can edit" are for all trees or for some of them. **Living
-people are hidden from those who can only look**, unless you turn on "Sees
+people are hidden from those who can only look** unless you turn on "Sees
 living people" for them. The tree then says "Living" where someone living is,
 without name, dates, photos or notes; that happens on the server, so nothing
 about them is sent. Whoever can edit sees everyone.
@@ -66,7 +66,7 @@ who can edit. The others don't get it, also when they see the living, and are
 not told that something is left out. A person the family hangs together by is
 shown to them without a name.
 
-Those who can only look can **suggest a change** to someone, also on a phone. It
+Those who can only look can **suggest a change** to someone also on a phone. It
 waits under Lists & charts › Suggestions until someone who can edit approves it
 or says no.
 
@@ -77,7 +77,7 @@ living whose dates are wrong can look long dead: Settings › Dates and ages
 helps to find those.
 
 For relatives who only want to look there is a **link without an account**:
-Settings › People and access › Make a link. It opens one tree, for whoever has
+Settings › People and access › Make a link. It opens one tree for whoever has
 it, until you take it back or its time is up. Living people are hidden unless
 you say otherwise when you make it. It works only where people can reach the
 server; a sign-in page in front of the program (forward auth) stops it too.
@@ -91,7 +91,7 @@ docker exec atavus node reset.mjs <user>  # a link
 ```
 
 `ATAVUS_LOGIN=off` in `.env` turns signing in off: whoever can open the address
-can then do everything. Only do that where nobody else can reach it, or where
+can then do everything. Only do that where nobody else can reach it or where
 something in front already decides who gets in.
 
 ### Calendars to follow
@@ -139,11 +139,11 @@ and in `compose.yaml` put `/srv/atavus:/data` in place of `atavus-data:/data`. I
 the folder can't be written to, the container stops and its log says why.
 
 **Not on a network share.** The trees are SQLite databases, and those can be
-damaged on SMB or NFS. Use a disk in the machine, and the share for backups.
+damaged on SMB or NFS. Use a disk in the machine and the share for backups.
 
 ## Backups
 
-There are two kinds, for different troubles:
+There are two kinds for different troubles:
 
 - **Automatic backups**, beside the tree in `/data`: for a bad import or a change
   you regret. Made while you work, and small, as the photos are not in them.
@@ -167,21 +167,21 @@ For the second copy, give the container a folder and choose it in the app:
    and there may be several.
 2. `docker compose up -d`
 3. In the app, Settings › Backups: *Choose a folder…* shows the folders the
-   container was given, and suggests one in it for this tree.
+   container was given and suggests one in it for this tree.
 
 The app says so when that folder is on the same disk as the trees. Then it is
-no help if the disk fails, or the network share was not connected.
+no help if the disk fails or the network share was not connected.
 
-**Have a backup system already?** Choose *I back this up another way*, and let
+**Have a backup system already?** Choose *I back this up another way* and let
 it take the whole of `/data`.
 
 Every week the newest backup here and in that folder is opened and read, as if
 the tree had to be brought back from it. If one can't be used, a red *Backups!*
 button says so. *Restore from a file…* on the same page goes back to a backup
-you have downloaded, also from another computer.
+you have downloaded also from another computer.
 
 **The accounts** are backed up too, within an hour of a change: in
-`/data/accounts-backups`, and in `accounts/` with the second copy of each tree.
+`/data/accounts-backups` and in `accounts/` with the second copy of each tree.
 Passwords are scrambled in them, and who is signed in is left out. To bring them
 back, on the machine itself, while the program runs:
 
@@ -220,7 +220,7 @@ ATAVUS_TRUST_PROXY=172.16.0.0/12        # the proxy, as the container sees it
 
 The second one makes the limit on wrong passwords count for each visitor, and
 not for everyone behind the proxy together. Only name addresses that nobody but
-your proxy has, and close the direct port.
+your proxy has and close the direct port.
 
 If the proxy itself asks people to sign in before they reach Atavus, let
 `/api/calendar/` through without: calendar apps can't sign in. The proxy may
@@ -248,15 +248,15 @@ ATAVUS_OIDC_EDITORS=
 ATAVUS_OIDC_VIEWERS=family
 ```
 
-Someone in one of the groups gets an account by signing in, and follows the
-group from then on, for all trees. Someone in none of them can only use it with
+Someone in one of the groups gets an account by signing in and follows the
+group from then on for all trees. Someone in none of them can only use it with
 an account they already have: sign in here with the password, open the menu
-with your initial, and choose "Sign in with … too". An account with a password
+with your initial and choose "Sign in with … too". An account with a password
 keeps the access an owner gave it.
 
 ## E-mail about suggestions
 
-Optional too, and off until there is a mail server to send with. In `.env`:
+Optional too and off until there is a mail server to send with. In `.env`:
 
 ```
 ATAVUS_URL=https://family.example.org     # for the link in the message

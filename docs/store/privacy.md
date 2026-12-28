@@ -3,14 +3,14 @@
 *Draft, 27 December 2026. It takes effect when Atavus is released in the Microsoft Store.*
 
 Atavus is a program for your family tree. It runs on your own computer, and what
-you put in it stays there. We, who make Atavus, don't receive it, and can't see it.
+you put in it stays there. We, who make Atavus, don't receive it and can't see it.
 
 **In short**
 - No account, no advertising, no tracking, and no statistics sent to us
 - Your family trees are ordinary files in a folder you choose
-- Atavus goes online only when you ask it to, for the things listed below
+- Atavus goes online only when you ask it to for the things listed below
 
-## What Atavus keeps, and where
+## What Atavus keeps and where
 
 What you type in or import: names, dates, places, family ties, notes, sources,
 photos and documents. It can be about yourself and about others, also people who
@@ -40,7 +40,7 @@ Only when you do one of these:
 - **Open a web address in your tree**, such as one in a source. That site gets your visit.
 - **Connect an AI app** (see below).
 - **Keep a second copy** in a folder that another program sends on, such as OneDrive or
-  Dropbox, or on another computer.
+  Dropbox or on another computer.
 - **Export or share.** Files you make and send to others are out of our hands and yours.
 
 What these sites and services do with what they get is in their own privacy policies.
@@ -49,27 +49,27 @@ What these sites and services do with what they get is in their own privacy poli
 
 Atavus has no AI of its own that writes or answers, and none is connected from the
 start. You can connect an AI app you already have to one of your trees. It can then
-read that tree, and suggest changes that you approve or not. What it reads is sent to
-the company behind the app, unless its model runs on your own computer.
+read that tree and suggest changes that you approve or not. What it reads is sent to
+the company behind the app unless its model runs on your own computer.
 
-- People who may be alive are left out, unless you allow it
+- People who may be alive are left out unless you allow it
 - What you have marked as private is never given
 - You can disconnect it at any time, under Settings › AI assistants. What it has
   already read is with that company, whose terms apply
 
-## The window, and Microsoft
+## The window and Microsoft
 
 Atavus has a window of its own, made with Electron, and doesn't use your browser. The
 window shows only Atavus. A link to another website opens in your usual browser, and
 only when you click it.
 
-Microsoft runs the Store. It knows who has installed Atavus, and may give us numbers
+Microsoft runs the Store. It knows who has installed Atavus and may give us numbers
 about installations and crashes that don't say who you are.
 
 ## How it is protected
 
 The folder is protected by your Windows sign-in, like your other files. Atavus does not
-encrypt it. If others use your computer, or it could be lost, turn on device encryption
+encrypt it. If others use your computer or it could be lost, turn on device encryption
 or BitLocker in Windows. The program answers only to your own computer, not to
 others on the network. Connections to the internet use encryption (https), except for
 addresses of your own that don't.
@@ -77,7 +77,7 @@ addresses of your own that don't.
 ## You decide
 
 You can see, change, export and delete everything in the program. To delete all of
-it, remove your trees in Atavus or delete the folder, and any copies you have made.
+it, remove your trees in Atavus or delete the folder and any copies you have made.
 Removing Atavus from Windows does not delete your trees.
 
 We have nothing of yours, so there is nothing for us to give out, correct or delete.
@@ -86,9 +86,9 @@ allowed to.
 
 ## Children
 
-Atavus is not aimed at children, and collects nothing about those who use it.
+Atavus is not aimed at children and collects nothing about those who use it.
 
 ## Changes and questions
 
-If this policy changes, the new one is published in the same place, with its date.
+If this policy changes, the new one is published in the same place with its date.
 Questions: *[contact address, to be filled in]*

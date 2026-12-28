@@ -1,6 +1,6 @@
 # Data model: the rules
 
-How family tree data is stored, and the rules that keep it from getting tangled.
+How family tree data is stored and the rules that keep it from getting tangled.
 Code: `packages/model/src` (`tree.ts` types, `refs.ts` links, `index-tree.ts`
 back-links, `check.ts` checker, `places.ts` place hierarchy).
 
@@ -35,7 +35,7 @@ that already has a place hierarchy is taken over as it is.
 
 Values that belong to one record and are never shared live **inside** it:
 a person's names, attributes (`RIN`, reference numbers), dates, a child's
-relation to each parent (birth, adopted, step, foster), and the crop of a
+relation to each parent (birth, adopted, step, foster) and the crop of a
 photo on a card. They have no ids of their own and are edited with their owner.
 
 Rule of thumb: if two records could ever want to point at the same thing, it's

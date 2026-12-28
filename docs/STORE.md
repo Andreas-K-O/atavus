@@ -1,6 +1,6 @@
 # The Microsoft Store
 
-The Store signs a package for free, so Windows doesn't warn about it. It is the
+The Store signs a package for free so Windows doesn't warn about it. It is the
 same program as the zip, and both use the same folder with trees (`.atavus` in
 the user folder says which).
 
@@ -30,7 +30,7 @@ Nothing has been sent in yet.
       testers with why `runFullTrust` is needed
 
 **Can be done before**
-- [ ] The same trial again: the window is Electron's now, in place of Edge's; also with an AI app connected
+- [ ] The same trial again: the window is Electron's now in place of Edge's; also with an AI app connected
 - [ ] New Norwegian pictures if words in them change
 
 **To send it in**
