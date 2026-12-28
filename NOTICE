@@ -1,0 +1,31 @@
+Atavus: your family tree, on your own computer
+Copyright (C) 2026 Andreas
+https://github.com/Andreas-K-O/atavus
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU Affero General Public License as published by the Free
+Software Foundation, either version 3 of the License, or (at your option) any
+later version. The text is in the file LICENSE.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See the GNU Affero General Public License for more details.
+
+Additional terms, under section 7 of the License
+
+- Under 7(c): do not misrepresent where this program comes from. A modified
+  version that you pass on, or let others use over a network, must be marked as
+  different from the original: give it another name and another icon, and say
+  that it is based on Atavus.
+- Under 7(e): the License gives no right to use the name "Atavus" or its icon
+  as a trademark. You may of course use the name to say what your version is
+  based on, and for copies you have not modified. Building or packaging the
+  program for a system, without changing what it does, is not modifying it here.
+
+What is not under this License
+
+- Family trees, photos, reports, charts and other files that people make or keep
+  with the program are theirs.
+- Parts made by others keep their own licences: the packages the program uses,
+  the fonts, the map and the place names. The programs that are built list them
+  all in the folder "licenses".

@@ -1,0 +1,21 @@
+{
+  "id": "SE",
+  "label": "Sweden",
+  "events": [
+    {"from": 1350, "text": "Black Death in Sweden"},
+    {"from": 1397, "to": 1523, "text": "Kalmar Union"},
+    {"from": 1527, "text": "The Reformation begins"},
+    {"from": 1658, "text": "Scania becomes Swedish"},
+    {"from": 1686, "text": "Church law: parish and household registers"},
+    {"from": 1695, "to": 1697, "text": "Great famine"},
+    {"from": 1700, "to": 1721, "text": "Great Northern War"},
+    {"from": 1710, "to": 1713, "text": "Plague"},
+    {"from": 1753, "text": "New calendar: February ends on the 17th"},
+    {"from": 1808, "to": 1809, "text": "Finnish War, Finland is lost"},
+    {"from": 1814, "to": 1905, "text": "Union with Norway"},
+    {"from": 1842, "text": "Schools for everyone"},
+    {"from": 1867, "to": 1868, "text": "Years of famine"},
+    {"from": 1868, "to": 1914, "text": "Mass emigration to America"},
+    {"from": 1921, "text": "First election in which women vote"}
+  ]
+}

@@ -1,0 +1,49 @@
+/*
+ * Theme "Archive": paper and ink, cards tinted by sex with a photo third.
+ * The base look; others are made by copying this file, changing the values
+ * and the selector (`:root[data-theme="<id>"]`), and adding it to THEMES in
+ * appearance.ts. Every colour and shape of the app and the tree comes from
+ * these tokens: other files hold no colours (only neutral shadows). Fonts
+ * are chosen separately (fonts.css).
+ *
+ * The tree's Canvas renderer reads the same tokens (getComputedStyle), so
+ * keep values plain: colours as #hex or rgb(), lengths in px, numbers bare.
+ */
+:root, :root[data-theme="archive"] {
+  color-scheme: light;
+  /* ---- surfaces and ink */
+  --paper: #f3ede2;            /* the tree's background */
+  --paper-grain: rgb(120 100 70 / 0.05); /* faint dots on the paper; transparent for none */
+  --surface: #fffcf6;          /* header, panel, menus */
+  --surface-2: #f7f1e6;        /* hover, quiet fills */
+  --rule: #ddd1bd;             /* borders and dividers */
+  --ink: #2b241d;              /* text */
+  --ink-soft: #6d6152;         /* secondary text */
+  --line: #7a6a57;             /* tree connectors */
+
+  /* ---- actions and states */
+  --accent: #2f5d50;           /* buttons, links, focus person, badges */
+  --accent-ink: #fffcf6;       /* text on --accent */
+  --accent-soft: #e2ebe5;      /* active row, quiet highlight */
+  --selected: #a97a22;         /* selected person */
+  --selected-soft: #f6e8c8;    /* briefly marked item (a source you jumped to) */
+  --repeat: #2b241d;           /* "×N" tag and linked copies */
+  --danger: #a33a2a;
+  --viewer-bg: rgb(20 16 12 / 0.94); /* the photo viewer's backdrop */
+  --viewer-ink: #f3ede2;
+
+  /* ---- people, by sex: card fill, card edge / text accent, nametag fill */
+  --male-card: #dfe7ee;   --male-edge: #4c6a8a;   --male-tag: #c9d6e2;
+  --female-card: #f3e0d7; --female-edge: #a2563f; --female-tag: #e8c9bb;
+  --unknown-card: #ebe5da; --unknown-edge: #8a8172; --unknown-tag: #dcd3c4;
+  --male-ink: #37536f; --female-ink: #81412c; --unknown-ink: #565043; /* initials on the nametag */
+
+  /* ---- tree shapes */
+  --card-width: 186;           /* px, full cards (layout uses it: bare number) */
+  --card-width-compact: 124;   /* px, older generations */
+  --card-radius: 9px;
+  --photo-share: 0.34;         /* part of the card the photo or nametag takes */
+  --line-width: 1.6px;
+  --line-radius: 12px;         /* rounded corners on connectors; 0 for square */
+  --photo-filter: sepia(0.12) contrast(1.02); /* none for plain photos */
+}

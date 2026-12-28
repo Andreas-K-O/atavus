@@ -1,0 +1,58 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "api",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "--filter",
+        "@atavus/api",
+        "dev"
+      ],
+      "port": 5181
+    },
+    {
+      "name": "api-scratch",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "--filter",
+        "@atavus/api",
+        "dev:scratch"
+      ],
+      "port": 5191
+    },
+    {
+      "name": "api-login",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "--filter",
+        "@atavus/api",
+        "dev:login"
+      ],
+      "port": 5192
+    },
+    {
+      "name": "web",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "--filter",
+        "@atavus/web",
+        "dev"
+      ],
+      "port": 5182
+    },
+    {
+      "name": "spike",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "--filter",
+        "@atavus/spike",
+        "dev",
+        "--port",
+        "5180",
+        "--strictPort"
+      ],
+      "port": 5180
+    }
+  ]
+}

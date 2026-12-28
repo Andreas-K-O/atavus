@@ -1,0 +1,23 @@
+{
+  "id": "DK",
+  "label": "Denmark",
+  "events": [
+    {"from": 965, "text": "Harald Bluetooth becomes Christian, about this time"},
+    {"from": 1397, "to": 1523, "text": "Kalmar Union"},
+    {"from": 1536, "text": "Lutheran Reformation"},
+    {"from": 1645, "text": "Parish registers are ordered"},
+    {"from": 1657, "to": 1660, "text": "Wars with Sweden, Scania is lost"},
+    {"from": 1700, "text": "New calendar: February ends on the 18th"},
+    {"from": 1711, "text": "Plague in Copenhagen"},
+    {"from": 1787, "text": "First census that names everyone"},
+    {"from": 1788, "text": "Farm workers are no longer tied to the estate"},
+    {"from": 1807, "text": "British bombardment of Copenhagen"},
+    {"from": 1814, "text": "Norway is lost"},
+    {"from": 1828, "text": "Fixed family names are ordered"},
+    {"from": 1848, "to": 1851, "text": "First Schleswig War"},
+    {"from": 1849, "text": "Constitution"},
+    {"from": 1864, "text": "Second Schleswig War"},
+    {"from": 1920, "text": "Northern Schleswig comes back"},
+    {"from": 1940, "to": 1945, "text": "German occupation"}
+  ]
+}

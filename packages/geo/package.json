@@ -1,0 +1,11 @@
+{
+  "name": "@atavus/geo",
+  "version": "0.0.0",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "exports": { ".": "./src/index.ts", "./sizes": "./src/sizes.json", "./world": "./src/world.ts" },
+  "scripts": { "typecheck": "tsc --noEmit -p .", "test": "vitest run" },
+  "dependencies": { "@atavus/model": "workspace:*" },
+  "devDependencies": { "@types/node": "^22.0.0", "typescript": "^7.0.2", "vitest": "^5.1.2" }
+}

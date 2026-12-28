@@ -1,0 +1,22 @@
+{
+  "id": "DE",
+  "label": "Germany",
+  "events": [
+    {"from": 962, "to": 1806, "text": "Holy Roman Empire"},
+    {"from": 1348, "to": 1350, "text": "Black Death in Germany"},
+    {"from": 1524, "to": 1525, "text": "Peasants' War"},
+    {"from": 1683, "text": "First German settlers in Pennsylvania"},
+    {"from": 1700, "text": "Protestant states take the new calendar"},
+    {"from": 1709, "text": "Many leave the Palatinate after a hard winter"},
+    {"from": 1815, "to": 1866, "text": "German Confederation"},
+    {"from": 1846, "to": 1893, "text": "Mass emigration to America"},
+    {"from": 1848, "to": 1849, "text": "Revolutions"},
+    {"from": 1871, "text": "German Empire founded"},
+    {"from": 1876, "text": "Civil registration in the whole Empire"},
+    {"from": 1919, "to": 1933, "text": "Weimar Republic"},
+    {"from": 1923, "text": "Hyperinflation"},
+    {"from": 1933, "to": 1945, "text": "Nazi rule"},
+    {"from": 1944, "to": 1950, "text": "Flight and expulsion from the east"},
+    {"from": 1949, "to": 1990, "text": "Two German states"}
+  ]
+}

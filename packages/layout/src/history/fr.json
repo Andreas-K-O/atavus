@@ -1,0 +1,22 @@
+{
+  "id": "FR",
+  "label": "France",
+  "events": [
+    {"from": 987, "text": "Hugh Capet becomes king"},
+    {"from": 1337, "to": 1453, "text": "Hundred Years' War"},
+    {"from": 1348, "to": 1349, "text": "Black Death in France"},
+    {"from": 1539, "text": "Registers of baptisms are ordered"},
+    {"from": 1562, "to": 1598, "text": "Wars of Religion"},
+    {"from": 1685, "text": "Huguenots flee, their rights are revoked"},
+    {"from": 1693, "to": 1694, "text": "Great famine"},
+    {"from": 1709, "text": "The Great Winter"},
+    {"from": 1792, "text": "Civil registration begins"},
+    {"from": 1793, "to": 1805, "text": "Republican calendar in use"},
+    {"from": 1804, "to": 1814, "text": "First Empire"},
+    {"from": 1832, "text": "Cholera epidemic"},
+    {"from": 1852, "to": 1870, "text": "Second Empire"},
+    {"from": 1870, "to": 1871, "text": "Franco-Prussian War, Alsace-Lorraine is lost"},
+    {"from": 1919, "text": "Alsace-Lorraine comes back"},
+    {"from": 1940, "to": 1944, "text": "German occupation"}
+  ]
+}

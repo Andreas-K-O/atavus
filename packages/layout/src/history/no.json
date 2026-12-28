@@ -1,0 +1,24 @@
+{
+  "id": "NO",
+  "label": "Norway",
+  "events": [
+    {"from": 872, "text": "United under one king, by tradition"},
+    {"from": 1030, "text": "Battle of Stiklestad"},
+    {"from": 1349, "to": 1350, "text": "Black Death in Norway"},
+    {"from": 1397, "to": 1523, "text": "Kalmar Union"},
+    {"from": 1537, "text": "Lutheran Reformation"},
+    {"from": 1700, "text": "New calendar: February ends on the 18th"},
+    {"from": 1700, "to": 1721, "text": "Great Northern War"},
+    {"from": 1736, "text": "Confirmation becomes compulsory"},
+    {"from": 1801, "text": "First census that names everyone"},
+    {"from": 1807, "to": 1814, "text": "War and blockade, years of hunger"},
+    {"from": 1814, "text": "Constitution, union with Sweden"},
+    {"from": 1825, "text": "First emigrant ship to America"},
+    {"from": 1866, "to": 1873, "text": "First great wave of emigration"},
+    {"from": 1879, "to": 1893, "text": "Second great wave of emigration"},
+    {"from": 1905, "text": "The union with Sweden ends"},
+    {"from": 1923, "text": "Fixed surnames required by law"},
+    {"from": 1940, "to": 1945, "text": "German occupation"},
+    {"from": 1969, "text": "Oil is found in the North Sea"}
+  ]
+}

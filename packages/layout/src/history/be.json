@@ -1,0 +1,19 @@
+{
+  "id": "BE",
+  "label": "Belgium",
+  "events": [
+    {"from": 1477, "text": "The Burgundian lands pass to the Habsburgs"},
+    {"from": 1568, "to": 1648, "text": "Eighty Years' War"},
+    {"from": 1585, "text": "Fall of Antwerp, many flee north"},
+    {"from": 1714, "to": 1794, "text": "Austrian Netherlands"},
+    {"from": 1789, "to": 1790, "text": "Brabant Revolution"},
+    {"from": 1795, "to": 1814, "text": "French rule"},
+    {"from": 1796, "text": "Civil registration begins"},
+    {"from": 1815, "text": "Battle of Waterloo"},
+    {"from": 1815, "to": 1830, "text": "United with the Netherlands"},
+    {"from": 1830, "text": "Independence"},
+    {"from": 1845, "to": 1850, "text": "Famine in Flanders"},
+    {"from": 1914, "to": 1918, "text": "German occupation"},
+    {"from": 1940, "to": 1944, "text": "German occupation"}
+  ]
+}

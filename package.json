@@ -1,0 +1,23 @@
+{
+  "name": "atavus",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "packageManager": "pnpm@12.25.1",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev:api": "pnpm --filter @atavus/api dev",
+    "dev:web": "pnpm --filter @atavus/web dev",
+    "build": "pnpm --filter @atavus/web build",
+    "start": "pnpm --filter @atavus/api start",
+    "portable": "pnpm build && node apps/desktop/build.mjs",
+    "store": "pnpm portable && node apps/desktop/store.mjs",
+    "spike": "pnpm --filter @atavus/spike dev",
+    "typecheck": "pnpm -r run typecheck",
+    "test": "pnpm -r run test",
+    "texts": "pnpm --silent --filter @atavus/api texts",
+    "speed": "pnpm --silent --filter @atavus/api speed"
+  }
+}

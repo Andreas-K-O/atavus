@@ -1,0 +1,114 @@
+/*
+ * The tree view (@atavus/treeview): structure only. Every colour, font and
+ * size comes from the theme's tokens (see apps/web/src/themes/archive.css):
+ *   --paper --paper-grain --surface --rule --ink --ink-soft --line
+ *   --accent --accent-ink --selected --repeat
+ *   --{male,female,unknown}-{card,edge,tag,ink}
+ *   --font-head --font-text --font-card --type-scale --card-nums --card-radius --photo-share --line-width --photo-filter
+ * (--card-width, --card-width-compact and --line-radius are read by the code.)
+ * The Canvas renderer reads the same tokens.
+ */
+.atavus-tree {
+  --type-scale: var(--font-scale, 1); /* a card is as wide as it is: larger text is a nearer view (view.ts) */
+  position: relative; overflow: hidden; cursor: grab; touch-action: none; user-select: none;
+  font-family: var(--font-text); color: var(--ink);
+  background-color: var(--paper);
+  background-image: radial-gradient(var(--paper-grain) 1px, transparent 1px);
+  background-size: 4px 4px;
+}
+.atavus-tree.dragging { cursor: grabbing; }
+.atavus-tree canvas { position: absolute; inset: 0; }
+
+/* ---- DOM renderer */
+.atavus-tree .layer { position: absolute; left: 0; top: 0; transform-origin: 0 0; } /* will-change is set from script while the view moves */
+.atavus-tree .layer svg { position: absolute; left: 0; top: 0; overflow: visible; width: 1px; height: 1px; }
+.atavus-tree .layer path { fill: none; stroke: var(--line); stroke-width: var(--line-width); stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.atavus-tree .layer path.half { stroke-dasharray: 5 4; } /* half-siblings and a parent's other partners */
+
+/* a card: [photo or nametag | names and years]; width and position come from the code */
+.atavus-tree .card {
+  --card: var(--unknown-card); --edge: var(--unknown-edge); --tag: var(--unknown-tag); --on-tag: var(--unknown-ink);
+  position: absolute; left: 0; top: 0; height: 64px; margin-top: -32px;
+  display: flex; border-radius: var(--card-radius); background: var(--card); color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--edge), 0 2px 5px rgb(60 40 20 / 0.12);
+  cursor: pointer; user-select: none; contain: layout style;
+}
+.atavus-tree .card.M { --card: var(--male-card); --edge: var(--male-edge); --tag: var(--male-tag); --on-tag: var(--male-ink); }
+.atavus-tree .card.F { --card: var(--female-card); --edge: var(--female-edge); --tag: var(--female-tag); --on-tag: var(--female-ink); }
+
+.atavus-tree .card .third {
+  flex: none; width: calc(var(--photo-share) * 100%); position: relative; overflow: hidden;
+  display: grid; place-items: center; background: var(--tag);
+  border-radius: var(--card-radius) 0 0 var(--card-radius);
+}
+.atavus-tree .card .third img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; display: block; filter: var(--photo-filter); }
+.atavus-tree .card .third::after { /* the edge over the photo, so the card keeps one outline */
+  content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 1px 1px 0 0 var(--edge), inset 0 -1px 0 0 var(--edge); pointer-events: none;
+}
+.atavus-tree .card .tag { font-family: var(--font-head); font-size: calc(19px * var(--type-scale)); color: var(--on-tag); letter-spacing: 0.02em; }
+.atavus-tree .card .tx { flex: 1; min-width: 0; padding: 6px 9px 5px 9px; display: flex; flex-direction: column; justify-content: center; line-height: 1.2; }
+/* first names, then surname, each on one line, cut with "…"; the full name is in the panel */
+.atavus-tree .card .gv { font-family: var(--font-card); font-size: calc(14px * var(--type-scale)); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.atavus-tree .card .sn { font-family: var(--font-card); font-size: calc(13.5px * var(--type-scale)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.atavus-tree .card .sn:empty { display: none; }
+.atavus-tree .card .yr { font-family: var(--font-card); font-size: max(12px, calc(12px * var(--type-scale))); color: var(--ink-soft); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: var(--card-nums); }
+.atavus-tree .card.deceased .tx { padding-right: 16px; }
+.atavus-tree .card.compact .tag { font-size: calc(15px * var(--type-scale)); }
+.atavus-tree .card.compact .tx { padding: 5px 6px; }
+.atavus-tree .card.compact .gv, .atavus-tree .card.compact .sn { font-size: max(12px, calc(12.5px * var(--type-scale))); }
+.atavus-tree .card.compact .yr { font-size: max(12px, calc(11px * var(--type-scale))); }
+
+/* states */
+.atavus-tree .card:hover { box-shadow: inset 0 0 0 1px var(--edge), 0 0 0 2px var(--rule), 0 3px 8px rgb(60 40 20 / 0.16); }
+.atavus-tree .card.focus { box-shadow: inset 0 0 0 1px var(--edge), 0 0 0 2px var(--accent), 0 0 0 6px rgb(47 93 80 / 0.16), 0 4px 12px rgb(60 40 20 / 0.16); }
+.atavus-tree .card.selected { box-shadow: inset 0 0 0 1px var(--edge), 0 0 0 2px var(--selected), 0 0 0 6px rgb(184 134 43 / 0.2), 0 4px 12px rgb(60 40 20 / 0.16); }
+.atavus-tree .card.linked { box-shadow: inset 0 0 0 1px var(--edge), 0 0 0 2px var(--repeat), 0 4px 12px rgb(60 40 20 / 0.16); }
+/* picked with Ctrl-click, to act on together */
+.atavus-tree .card.picked { box-shadow: inset 0 0 0 1px var(--edge), 0 0 0 3px var(--repeat); }
+.atavus-tree .card.picked::after { content: "✓"; position: absolute; left: 50%; top: -11px; translate: -50% 0; width: 22px; height: 22px; border-radius: 50%; background: var(--repeat); color: #fff; font: 700 13px/22px sans-serif; text-align: center; pointer-events: none; }
+/* just added or brought back: a ring that comes and goes once, also when seen from afar */
+.atavus-tree .card.fresh::before { content: ""; position: absolute; inset: -7px; border-radius: calc(var(--card-radius) + 7px); border: 4px solid var(--accent); pointer-events: none; animation: atavus-fresh 2.4s ease-out both; }
+@keyframes atavus-fresh { 0% { opacity: 0; transform: scale(1.12, 1.3); } 14% { opacity: 1; transform: none; } 65% { opacity: 1; } 100% { opacity: 0; } }
+html[data-still="yes"] .atavus-tree .card.fresh::before { animation: none; }
+/* a repeated person: faint hatching */
+.atavus-tree .card.dup { background-image: repeating-linear-gradient(-45deg, transparent 0 7px, rgb(60 40 20 / 0.06) 7px 8px); }
+
+/* deceased: a small cross, bottom right */
+.atavus-tree .dec { position: absolute; right: 8px; bottom: 5px; font-family: var(--font-card); font-size: calc(13px * var(--type-scale)); line-height: 1; color: var(--ink-soft); pointer-events: none; }
+
+/* badges: small tags. Below = children (+N / − on hover); above = parents (▲ / − on hover / ↗ ancestors at another copy) */
+.atavus-tree .badge {
+  position: absolute; left: 50%; min-width: 34px; height: 17px; padding: 0 8px; transform: translateX(-50%); border-radius: 5px;
+  display: grid; place-items: center; font: 600 max(12px, calc(12px * var(--type-scale)))/1 var(--font-head);
+  background: var(--surface); color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 1px 2px rgb(60 40 20 / 0.15); cursor: pointer; z-index: 1;
+}
+.atavus-tree .badge.bottom { bottom: -11px; }
+.atavus-tree .badge.top { top: -11px; }
+.atavus-tree .badge.jump { background: var(--repeat); color: var(--surface); box-shadow: 0 0 0 1px var(--repeat); }
+.atavus-tree .badge.hover { opacity: 0; transition: opacity 0.15s; }
+.atavus-tree .card:hover .badge.hover, .atavus-tree .card.selected .badge.hover { opacity: 1; }
+.atavus-tree .badge:hover { background: var(--accent); color: var(--accent-ink); }
+/* "×N": how many times this person is shown in the current view */
+.atavus-tree .rep {
+  position: absolute; top: -9px; right: -7px; height: 18px; padding: 0 6px; border-radius: 4px; transform: rotate(3deg);
+  display: grid; place-items: center; font: 600 max(12px, calc(11px * var(--type-scale)))/1 var(--font-head);
+  background: var(--repeat); color: var(--surface); box-shadow: 0 1px 2px rgb(0 0 0 / 0.25); z-index: 2; cursor: pointer;
+}
+.atavus-tree .rep:hover { background: var(--accent); color: var(--accent-ink); }
+/* "⇄": this person has more than one set of parents (birth, adoptive, …); click to switch */
+.atavus-tree .sets {
+  position: absolute; top: -9px; left: -7px; height: 18px; padding: 0 6px; border-radius: 4px;
+  display: grid; place-items: center; font: 600 max(12px, calc(11px * var(--type-scale)))/1 var(--font-head); white-space: nowrap;
+  background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line), 0 1px 2px rgb(0 0 0 / 0.2); z-index: 2; cursor: pointer;
+}
+.atavus-tree .sets.other { background: var(--accent); color: var(--accent-ink); box-shadow: 0 1px 2px rgb(0 0 0 / 0.25); }
+.atavus-tree .sets:hover { background: var(--accent); color: var(--accent-ink); }
+
+/* levels of detail */
+.atavus-tree .lod-mid .card .gv, .atavus-tree .lod-mid .card .sn { font-size: calc(16px * var(--type-scale)); }
+.atavus-tree .lod-mid .card .yr { font-size: calc(14px * var(--type-scale)); }
+.atavus-tree .lod-mid .card .dec { font-size: calc(15px * var(--type-scale)); }
+/* far out: stronger colour, so the shape of the tree stays readable on the paper */
+.atavus-tree .lod-low .card { box-shadow: inset 0 0 0 1px var(--edge); background: color-mix(in srgb, var(--edge) 55%, var(--card)); }
+.atavus-tree .lod-low .card .tx, .atavus-tree .lod-low .card .tag, .atavus-tree .lod-low .badge,
+.atavus-tree .lod-low .rep, .atavus-tree .lod-low .sets, .atavus-tree .lod-low .dec { visibility: hidden; }

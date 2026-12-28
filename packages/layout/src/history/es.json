@@ -1,0 +1,19 @@
+{
+  "id": "ES",
+  "label": "Spain",
+  "events": [
+    {"from": 711, "text": "Muslim conquest begins"},
+    {"from": 1492, "text": "Granada falls, Jews are expelled"},
+    {"from": 1563, "text": "The Council of Trent orders parish registers"},
+    {"from": 1609, "to": 1614, "text": "Moriscos are expelled"},
+    {"from": 1701, "to": 1714, "text": "War of the Spanish Succession"},
+    {"from": 1808, "to": 1814, "text": "Peninsular War"},
+    {"from": 1833, "to": 1840, "text": "First Carlist War"},
+    {"from": 1871, "text": "Civil registration begins"},
+    {"from": 1880, "to": 1930, "text": "Mass emigration to America"},
+    {"from": 1898, "text": "Cuba, Puerto Rico and the Philippines are lost"},
+    {"from": 1936, "to": 1939, "text": "Civil War"},
+    {"from": 1939, "to": 1975, "text": "Franco's rule"},
+    {"from": 1978, "text": "Constitution"}
+  ]
+}

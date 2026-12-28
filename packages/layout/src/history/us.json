@@ -1,0 +1,24 @@
+{
+  "id": "US",
+  "label": "United States",
+  "events": [
+    {"from": 1607, "text": "Jamestown is founded"},
+    {"from": 1620, "text": "The Mayflower arrives"},
+    {"from": 1775, "to": 1783, "text": "Revolutionary War"},
+    {"from": 1776, "text": "Declaration of Independence"},
+    {"from": 1790, "text": "First federal census"},
+    {"from": 1803, "text": "Louisiana Purchase"},
+    {"from": 1812, "to": 1815, "text": "War of 1812"},
+    {"from": 1830, "to": 1850, "text": "Forced removal of Native Americans"},
+    {"from": 1848, "to": 1855, "text": "California Gold Rush"},
+    {"from": 1850, "text": "First census that names every free person"},
+    {"from": 1861, "to": 1865, "text": "Civil War"},
+    {"from": 1862, "text": "Homestead Act: free land for settlers"},
+    {"from": 1869, "text": "First railroad across the country"},
+    {"from": 1892, "to": 1954, "text": "Ellis Island receives immigrants"},
+    {"from": 1920, "text": "Women can vote everywhere"},
+    {"from": 1924, "text": "Immigration is strictly limited"},
+    {"from": 1930, "to": 1936, "text": "Dust Bowl"},
+    {"from": 1941, "to": 1945, "text": "The country is in the Second World War"}
+  ]
+}

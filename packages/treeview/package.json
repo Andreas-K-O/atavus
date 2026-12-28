@@ -1,0 +1,11 @@
+{
+  "name": "@atavus/treeview",
+  "version": "0.0.0",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "exports": { ".": "./src/index.ts", "./tree.css": "./src/tree.css" },
+  "scripts": { "typecheck": "tsc --noEmit -p .", "test": "vitest run" },
+  "dependencies": { "@atavus/model": "workspace:*", "@atavus/layout": "workspace:*" },
+  "devDependencies": { "typescript": "^7.0.2", "vitest": "^5.1.2" }
+}

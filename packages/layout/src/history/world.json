@@ -1,0 +1,26 @@
+{
+  "id": "world",
+  "label": "World",
+  "events": [
+    {"from": 1096, "to": 1099, "text": "First Crusade"},
+    {"from": 1347, "to": 1351, "text": "Black Death in Europe"},
+    {"from": 1450, "text": "Printing press, about this time"},
+    {"from": 1492, "text": "Columbus reaches America"},
+    {"from": 1517, "text": "The Reformation begins"},
+    {"from": 1582, "text": "The Gregorian calendar is introduced"},
+    {"from": 1618, "to": 1648, "text": "Thirty Years' War"},
+    {"from": 1756, "to": 1763, "text": "Seven Years' War"},
+    {"from": 1783, "to": 1784, "text": "Laki eruption, hard winters in Europe"},
+    {"from": 1789, "to": 1799, "text": "French Revolution"},
+    {"from": 1803, "to": 1815, "text": "Napoleonic Wars"},
+    {"from": 1816, "text": "The year without a summer"},
+    {"from": 1845, "to": 1852, "text": "Great Famine in Ireland"},
+    {"from": 1914, "to": 1918, "text": "First World War"},
+    {"from": 1918, "to": 1920, "text": "Influenza pandemic"},
+    {"from": 1929, "to": 1939, "text": "Great Depression"},
+    {"from": 1939, "to": 1945, "text": "Second World War"},
+    {"from": 1969, "text": "First people on the Moon"},
+    {"from": 1989, "text": "Fall of the Berlin Wall"},
+    {"from": 2020, "to": 2023, "text": "Covid-19 pandemic"}
+  ]
+}

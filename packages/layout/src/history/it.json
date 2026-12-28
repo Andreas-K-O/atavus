@@ -1,0 +1,21 @@
+{
+  "id": "IT",
+  "label": "Italy",
+  "events": [
+    {"from": 476, "text": "The Western Roman Empire falls"},
+    {"from": 1347, "to": 1348, "text": "Black Death in Italy"},
+    {"from": 1494, "to": 1559, "text": "Italian Wars"},
+    {"from": 1563, "text": "The Council of Trent orders parish registers"},
+    {"from": 1629, "to": 1631, "text": "Great plague in the north"},
+    {"from": 1796, "to": 1814, "text": "Under Napoleon"},
+    {"from": 1809, "text": "Civil registration begins in the south"},
+    {"from": 1861, "text": "Kingdom of Italy"},
+    {"from": 1866, "text": "Civil registration in the whole kingdom"},
+    {"from": 1870, "text": "Rome becomes part of Italy"},
+    {"from": 1880, "to": 1915, "text": "Mass emigration"},
+    {"from": 1908, "text": "Messina earthquake"},
+    {"from": 1915, "to": 1918, "text": "The country is in the First World War"},
+    {"from": 1922, "to": 1943, "text": "Fascist rule"},
+    {"from": 1946, "text": "Republic"}
+  ]
+}

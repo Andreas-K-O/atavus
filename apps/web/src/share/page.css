@@ -1,0 +1,33 @@
+/* The saved web page of a chart. Its fonts are put inside the file: nothing is loaded from anywhere. */
+@import "../themes/archive.css";
+@import "../themes/night.css";
+@import "../fonts.css";
+@import "../chart.css";
+@font-face { font-family: "Inter Variable"; font-weight: 100 900; src: url("../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Inter Variable"; font-weight: 100 900; src: url("../../node_modules/@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113; }
+@font-face { font-family: "Inter Tight Variable"; font-weight: 100 900; src: url("../../node_modules/@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root { font-family: var(--font-text); color: var(--ink); font-size: calc(15px * var(--type-scale)); }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--paper); }
+body { display: flex; flex-direction: column; }
+button, input { font: inherit; color: var(--ink); border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); padding: 7px 12px; }
+button { cursor: pointer; white-space: nowrap; min-width: 36px; }
+button:hover { background: var(--surface-2); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.muted { color: var(--ink-soft); font-size: 0.87em; }
+header { position: relative; z-index: 2; display: flex; align-items: center; gap: 10px 16px; padding: 9px 14px; background: var(--surface); border-bottom: 1px solid var(--rule); }
+header h1 { margin: 0; font: 600 1.2em var(--font-head); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+header .name { flex: 1; min-width: 0; }
+.find { position: relative; width: 280px; }
+.find input { width: 100%; background: var(--surface-2); }
+.find ul { position: absolute; top: calc(100% + 4px); left: 0; right: 0; margin: 0; padding: 4px; list-style: none; max-height: 60vh; overflow: auto; background: var(--surface); border: 1px solid var(--rule); border-radius: 9px; box-shadow: 0 6px 20px rgb(0 0 0 / 0.2); }
+.find li { display: flex; justify-content: space-between; gap: 10px; padding: 7px 9px; border-radius: 6px; cursor: pointer; }
+.find li[aria-selected="true"], .find li:hover:not(.none) { background: var(--accent-soft); }
+.find li.none { cursor: default; color: var(--ink-soft); }
+.find li .muted { white-space: nowrap; }
+.zoom { display: flex; gap: 6px; }
+[hidden] { display: none !important; }
+main { flex: 1; min-height: 0; position: relative; }
+.face { width: 46px; height: 46px; flex: none; border-radius: 50%; object-fit: cover; }
+@media (max-width: 720px) { header { flex-wrap: wrap; } header .name { flex-basis: 100%; } .find { flex: 1; width: auto; } }

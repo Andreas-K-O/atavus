@@ -1,0 +1,26 @@
+// Settings › About Atavus: whose it is, the licence, and where the code is.
+
+import type { ReactNode } from "react";
+import { t } from "@atavus/model";
+import { ToolPage } from "./Menus";
+import { rich } from "./words";
+
+/** Where people get the source code. For a changed version that others use, the licence asks for the code of that one: put its address here. */
+const SOURCE = "https://github.com/Andreas-K-O/atavus";
+const LICENCE = "https://www.gnu.org/licenses/agpl-3.0.html";
+
+export function AboutPage({ onClose }: { onClose: () => void }) {
+  const link = (href: string) => (s: ReactNode) => <a href={href} target="_blank" rel="noopener noreferrer">{s}</a>;
+  return (
+    <ToolPage name="about-page" label={t("About Atavus")} onClose={onClose}>
+      <div className="about">
+      <p>{t("Atavus is free. You can use it for anything, change it, and give it to others.")}</p>
+      <p>{rich("It is under the <a>GNU Affero General Public License</a>, version 3 or later. Anyone who passes on a changed version, or lets others use one, must share its code in the same way and give it another name.", { a: link(LICENCE) })}</p>
+      <p>{t("The licence is about the program only. Your trees, photos and reports are yours.")}</p>
+      <p>{t("It comes without any guarantee, as far as the law allows.")}</p>
+      <p><a className="button" href={SOURCE} target="_blank" rel="noopener noreferrer">{t("Get the source code")}</a></p>
+      <p className="muted small">© 2026 Andreas</p>{/* not shown */}
+      </div>
+    </ToolPage>
+  );
+}

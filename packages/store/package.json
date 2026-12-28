@@ -1,0 +1,26 @@
+{
+  "name": "@atavus/store",
+  "version": "0.0.0",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "test": "vitest run",
+    "cli": "tsx src/cli.ts"
+  },
+  "dependencies": {
+    "@atavus/model": "workspace:*",
+    "@atavus/gedcom": "workspace:*",
+    "@atavus/gramps": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "tsx": "^4.23.15"
+  }
+}

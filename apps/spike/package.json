@@ -1,0 +1,22 @@
+{
+  "name": "@atavus/spike",
+  "version": "0.0.0",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@atavus/model": "workspace:*",
+    "@atavus/gedcom": "workspace:*",
+    "@atavus/layout": "workspace:*",
+    "@atavus/treeview": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.0.0"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "@atavus/layout",
+  "version": "0.0.0",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "exports": { ".": "./src/index.ts", "./chart": "./src/chart.ts", "./charts": "./src/charts.ts", "./fan": "./src/fan.ts", "./share": "./src/share.ts", "./lines": "./src/lines.ts", "./shown": "./src/shown.ts", "./paper": "./src/paper.ts", "./book": "./src/book.ts", "./timeline": "./src/timeline.ts", "./history": "./src/history/index.ts" },
+  "scripts": { "typecheck": "tsc --noEmit -p .", "test": "vitest run" },
+  "dependencies": { "@atavus/model": "workspace:*" },
+  "devDependencies": { "@atavus/gedcom": "workspace:*", "typescript": "^7.0.2", "vitest": "^5.1.2" }
+}

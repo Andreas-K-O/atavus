@@ -1,0 +1,25 @@
+{
+  "id": "GB",
+  "label": "Great Britain",
+  "events": [
+    {"from": 1066, "text": "Norman Conquest"},
+    {"from": 1086, "text": "Domesday Book"},
+    {"from": 1215, "text": "Magna Carta"},
+    {"from": 1348, "to": 1350, "text": "Black Death in Britain"},
+    {"from": 1455, "to": 1487, "text": "Wars of the Roses"},
+    {"from": 1534, "text": "The Church of England breaks with Rome"},
+    {"from": 1538, "text": "Parish registers are ordered in England and Wales"},
+    {"from": 1642, "to": 1651, "text": "Civil wars"},
+    {"from": 1665, "to": 1666, "text": "Great Plague of London"},
+    {"from": 1707, "text": "England and Scotland become one kingdom"},
+    {"from": 1746, "text": "Battle of Culloden"},
+    {"from": 1750, "to": 1860, "text": "Highland Clearances"},
+    {"from": 1752, "text": "New calendar, the year now starts on 1 January"},
+    {"from": 1801, "text": "Union with Ireland"},
+    {"from": 1837, "text": "Civil registration in England and Wales"},
+    {"from": 1841, "text": "First census that names everyone"},
+    {"from": 1855, "text": "Civil registration in Scotland"},
+    {"from": 1922, "text": "The Irish Free State leaves the union"},
+    {"from": 1940, "to": 1941, "text": "The Blitz"}
+  ]
+}

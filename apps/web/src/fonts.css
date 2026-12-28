@@ -1,0 +1,70 @@
+/*
+ * Font choices. Each sets the fonts by role and one size factor, so a font
+ * with a large x-height (Inter) can sit a little smaller than a book serif:
+ *   --font-head   headings, names on the profile and in the panel, initials
+ *   --font-text   everything else in the app
+ *   --font-card   names and years on tree cards
+ *   --font-scale  multiplies every text size in the app and the tree
+ *   --card-nums   digits on cards (tabular-nums lines years up)
+ *   --title-style section titles: italic or normal
+ * The font files ship with the app (fontsource packages, imported in
+ * appearance.ts): nothing is loaded from the web. A choice is picked with
+ * <html data-font="<id>">; add new ones here and to FONTS in appearance.ts.
+ */
+/*
+ * Text size (Look): --text-size multiplies text, and the columns and windows
+ * that hold it. In the tree it is how near the view starts instead.
+ * --small is the smallest text there is: never under 12px at Normal.
+ */
+:root { --text-size: 1; --type-scale: calc(var(--font-scale) * var(--text-size)); --small: calc(max(12px, 12px * var(--font-scale)) * var(--text-size)); }
+:root[data-size="large"] { --text-size: 1.15; }
+:root[data-size="larger"] { --text-size: 1.3; }
+:root, :root[data-font="inter"] {
+  --font-head: "Inter Tight Variable", "Inter Variable", system-ui, sans-serif;
+  --font-text: "Inter Variable", system-ui, sans-serif;
+  --font-card: "Inter Variable", system-ui, sans-serif;
+  --font-scale: 0.93;
+  --card-nums: tabular-nums;
+  --title-style: normal;
+}
+:root[data-font="source"] {
+  --font-head: "Source Serif 4 Variable", Georgia, serif;
+  --font-text: "Source Sans 3 Variable", system-ui, sans-serif;
+  --font-card: "Source Sans 3 Variable", system-ui, sans-serif;
+  --font-scale: 1;
+  --card-nums: tabular-nums;
+  --title-style: italic;
+}
+:root[data-font="fraunces"] {
+  --font-head: "Fraunces Variable", Georgia, serif;
+  --font-text: "Inter Variable", system-ui, sans-serif;
+  --font-card: "Inter Variable", system-ui, sans-serif;
+  --font-scale: 0.93;
+  --card-nums: tabular-nums;
+  --title-style: italic;
+}
+:root[data-font="plex"] {
+  --font-head: "IBM Plex Serif", Georgia, serif;
+  --font-text: "IBM Plex Sans", system-ui, sans-serif;
+  --font-card: "IBM Plex Sans Condensed", "IBM Plex Sans", system-ui, sans-serif;
+  --font-scale: 0.95;
+  --card-nums: tabular-nums;
+  --title-style: italic;
+}
+:root[data-font="literata"] {
+  --font-head: "Literata Variable", Georgia, serif;
+  --font-text: "Figtree Variable", system-ui, sans-serif;
+  --font-card: "Figtree Variable", system-ui, sans-serif;
+  --font-scale: 0.97;
+  --card-nums: tabular-nums;
+  --title-style: italic;
+}
+/* the first look: the system's book serif and UI font, nothing shipped */
+:root[data-font="classic"] {
+  --font-head: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  --font-text: system-ui, "Segoe UI", sans-serif;
+  --font-card: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  --font-scale: 1;
+  --card-nums: oldstyle-nums;
+  --title-style: italic;
+}

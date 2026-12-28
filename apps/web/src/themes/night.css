@@ -1,0 +1,42 @@
+/*
+ * Theme "Night": the Archive look in the dark. Same tokens as archive.css
+ * (see there); only the values differ.
+ */
+:root[data-theme="night"] {
+  color-scheme: dark;
+  /* ---- surfaces and ink */
+  --paper: #1c1915;
+  --paper-grain: rgb(255 240 220 / 0.035);
+  --surface: #25211c;
+  --surface-2: #2e2923;
+  --rule: #433b31;
+  --ink: #ece4d6;
+  --ink-soft: #b0a28f;
+  --line: #8c7c68;
+
+  /* ---- actions and states */
+  --accent: #74b49f;
+  --accent-ink: #14110e;
+  --accent-soft: #26372f;
+  --selected: #d9a646;
+  --selected-soft: #3f331c;
+  --repeat: #ece4d6;
+  --danger: #ee8d79;
+  --viewer-bg: rgb(8 6 4 / 0.95);
+  --viewer-ink: #ece4d6;
+
+  /* ---- people, by sex: card fill, card edge / text accent, nametag fill */
+  --male-card: #233040;   --male-edge: #84a8cc;   --male-tag: #2e3f53;
+  --female-card: #3b2823; --female-edge: #d68b70; --female-tag: #4c332b;
+  --unknown-card: #2e2a24; --unknown-edge: #a69b8a; --unknown-tag: #3b362e;
+  --male-ink: #a3c1df; --female-ink: #e8a78f; --unknown-ink: #c2b8a8; /* initials on the nametag */
+
+  /* ---- tree shapes */
+  --card-width: 186;
+  --card-width-compact: 124;
+  --card-radius: 9px;
+  --photo-share: 0.34;
+  --line-width: 1.6px;
+  --line-radius: 12px;
+  --photo-filter: brightness(0.92) contrast(1.04);
+}

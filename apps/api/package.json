@@ -1,0 +1,37 @@
+{
+  "name": "@atavus/api",
+  "version": "0.0.0",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=../../.env src/index.ts",
+    "dev:scratch": "tsx watch --env-file=../../.env.scratch src/index.ts",
+    "dev:login": "tsx watch --env-file=../../.env.login src/index.ts",
+    "start": "tsx --env-file-if-exists=../../.env src/index.ts",
+    "typecheck": "tsc --noEmit -p .",
+    "test": "vitest run",
+    "texts": "tsx src/languages/update.ts",
+    "speed": "node --disable-warning=ExperimentalWarning --import tsx src/speed/speed.ts"
+  },
+  "dependencies": {
+    "@atavus/geo": "workspace:*",
+    "@atavus/layout": "workspace:*",
+    "@atavus/model": "workspace:*",
+    "@atavus/store": "workspace:*",
+    "@fastify/compress": "^9.4.2",
+    "@fastify/static": "^11.0.0",
+    "esbuild": "0.28.2",
+    "fastify": "^5.12.10",
+    "nodemailer": "^11.1.0",
+    "onnxruntime-web": "1.31.1",
+    "sharp": "^0.35.6",
+    "tsx": "^4.23.15"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/nodemailer": "^8.0.2",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

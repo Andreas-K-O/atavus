@@ -1,0 +1,29 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+compose.override.yaml
+*.log
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+
+# Real family data (GEDCOM, Gramps exports, photos, tree databases): NEVER committed.
+# It holds details of living people, and everyone can read this repository.
+private-test/
+/trees/
+data/
+media/
+*.ged
+*.gramps
+*.gpkg
+*.gdz
+*.atavus
+*.oftb
+exports/
+release/
+*.sqlite
+*.sqlite-*

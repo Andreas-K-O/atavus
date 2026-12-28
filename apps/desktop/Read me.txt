@@ -1,0 +1,49 @@
+ATAVUS - test version for Windows
+
+START
+  Unpack the whole zip to a folder first, for example in Documents.
+  Then double-click "Atavus.exe". Nothing is installed.
+  The first start can take some seconds.
+
+  Windows may say that it protected your PC, because the program is new and
+  not signed. "More info" and then "Run anyway" starts it. Only do that if you
+  got the file from the project's own page on GitHub.
+
+YOUR FAMILY TREES
+  The first time, Atavus asks where to keep them. The folder "Atavus" in your
+  user folder is filled in, such as C:\Users\Anna\Atavus. Trees, photos and
+  backups are all there, and stay when you replace or delete the program.
+  To move them later: Settings, Manage trees, at the bottom.
+  Nothing is sent anywhere, unless you connect an AI app yourself (below).
+  To move to another computer, close the program and copy that folder. Start
+  Atavus there, and choose the copy when it asks.
+  Don't keep it in OneDrive, Dropbox or on a network drive: a tree can be
+  damaged there.
+  Backups are made by themselves in the same folder. For a second copy on
+  another drive, see Settings, Backups.
+
+AN AI APP, IF YOU WANT
+  Under Settings, AI assistants, you can connect Claude, LM Studio and others
+  to a tree. They can look and suggest, but never change it. What they read
+  goes to the company behind them, unless the model runs on your own computer.
+  Atavus must be open while they work.
+
+A NEWER VERSION
+  Close the program, and unpack the new one to a new folder. Then you can delete
+  the old folder: your trees are not in it.
+  Only test versions 1 to 4 kept them there, in the folder "data" beside the
+  program. Move "data" to the new folder, beside the new "Atavus.exe", and it
+  offers to move the trees for you.
+  From test 9 the program has a window of its own and no longer uses Edge, so
+  choices such as light or dark have to be made once more.
+
+THIS IS A TEST VERSION
+  Keep your old program and files until you are sure of this one. You can take
+  everything out again under Export, as GEDCOM or Gramps.
+  If you report a problem, never send a real family tree or a picture of one.
+
+LICENCES
+  Atavus is free: use it, change it and give it to others, under the GNU Affero
+  General Public License, version 3 or later. It comes without any guarantee.
+  The code is at https://github.com/Andreas-K-O/atavus
+  The licence, and those of the parts made by others, are in "licenses".
