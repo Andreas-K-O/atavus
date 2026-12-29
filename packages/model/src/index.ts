@@ -1,5 +1,5 @@
-// In-memory family graph. Spike version: just enough for layout,
-// search and speed measurements. The full data model comes later.
+// The family graph the tree and the charts are drawn from: people and families, and little else.
+// The records themselves are in tree.ts.
 
 import { nameMatcher, type NameMatch } from "./names";
 import { sayYear } from "./dates";

@@ -92,7 +92,7 @@ const QUALIFIERS: Record<string, string> = {
   ABT: "abt.", EST: "est.", CAL: "calc.", BEF: "bef.", AFT: "aft.", BET: "bet.", FROM: "from", TO: "to",
 };
 
-/** "ABT 12 MAR 1850" → "abt. 1850"; "BET 1850 AND 1860" → "bet. 1850–1860". Spike: years only. */
+/** "ABT 12 MAR 1850" → "abt. 1850"; "BET 1850 AND 1860" → "bet. 1850–1860": years only. */
 export function dateToYearText(date: string): string {
   const d = date.trim().toUpperCase();
   if (!d) return "";

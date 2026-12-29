@@ -6,13 +6,13 @@ promise and there are no dates.
 
 ## Next
 
+- The Microsoft Store, so that Windows doesn't warn about the program. The package is ready
 - A version for Linux. The Windows program is written with it in mind, but it has not been tried there yet
 - Leaving out a single fact when bringing in a relative's file
 - Guides for connecting more AI apps
 
 ## Later, perhaps
 
-- The Microsoft Store so that Windows doesn't warn about the program
 - A version for Mac when there is someone with a Mac to test it
 - Looking for matches on open genealogy sites
 - Places through time: which parish or county a farm belonged to when something happened

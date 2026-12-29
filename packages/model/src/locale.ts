@@ -8,7 +8,6 @@ import { placeChain } from "./index-tree";
 import type { Id, Tree } from "./tree";
 import { writing } from "./writing";
 
-export const treeCountry = () => writing().country;
 export const treeLanguage = () => writing().language;
 /** Whether 3/4/1850 is March 4: as the tree writes dates itself, or else as in its country. */
 export const monthFirst = () => { const { dates, country: c } = writing(); return dates === "monthSlashed" || (dates !== "slashed" && (c === "US" || c === "PH")); };

@@ -23,7 +23,7 @@ packages/treeview/ the interactive tree (pan, zoom, expand), no framework
 packages/geo/      the offline map: positions, countries, what is drawn
 docker/            compose.yaml for the ready-made image, and try.mjs, which tries a finished one
 languages/         every text of the program (atavus.pot) and the translations
-docs/              DATA-MODEL.md: how records and links are stored; DOCKER.md; LANGUAGES.md; ROADMAP.md
+docs/              DATA-MODEL.md: how records and links are stored; DOCKER.md; LANGUAGES.md; PRIVACY.md; ROADMAP.md
 private-test/      your real trees and photos: never committed (git-ignored)
 ```
 
@@ -72,6 +72,9 @@ installing anything, in `release/Atavus`: the server, and Electron for a window 
 (`apps/desktop`). It fetches Electron the first time and ends by trying the server inside it.
 The user's trees are in a folder they choose the first time (`apps/desktop/src/home.ts`); set
 `ATAVUS_DATA` to another folder to try it without being asked. Made for Windows; Linux isn't tried yet.
+
+`pnpm msstore` makes the package for the Microsoft Store of it, `release/Atavus.msix`. That needs
+Microsoft's own tools: which ones is at the top of `apps/desktop/store.mjs`.
 
 The ready-made Docker image is built by GitHub (`.github/workflows/docker.yml`) for ordinary
 PCs and ARM. A tag such as `v1.2.3` makes that version and `latest`, and must be the `version` in
