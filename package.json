@@ -14,7 +14,7 @@
     "build": "pnpm --filter @atavus/web build",
     "start": "pnpm --filter @atavus/api start",
     "portable": "pnpm build && node apps/desktop/build.mjs",
-    "store": "pnpm portable && node apps/desktop/store.mjs",
+    "msstore": "pnpm portable && node apps/desktop/store.mjs",
     "typecheck": "pnpm -r run typecheck",
     "test": "pnpm -r run test",
     "texts": "pnpm --silent --filter @atavus/api texts",

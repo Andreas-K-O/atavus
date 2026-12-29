@@ -348,8 +348,9 @@ describe("API", () => {
       const j = r.json();
       expect(j).toMatchObject({ format, counts: { persons: 3 }, verify: { ok: true, media: { expected: 1, found: 1 } } });
       expect(j.file).toBeUndefined(); // no server paths to the browser
-      const d = await app.inject(j.url);
+      const d = await app.inject({ url: j.url, headers: { "accept-encoding": "gzip, deflate, br, zstd" } }); // as a browser does
       expect(d.statusCode).toBe(200);
+      expect(d.headers["content-encoding"], format).toBeUndefined();
       expect(d.headers["content-disposition"]).toMatch(/^attachment/);
       expect(d.rawPayload.length).toBe(j.bytes);
     }

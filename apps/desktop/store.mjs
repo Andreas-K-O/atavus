@@ -1,6 +1,6 @@
 // Makes the folder a package for the Microsoft Store is made from: the program of
 // `pnpm portable`, with a manifest and icons.
-//   pnpm store          (pnpm portable is done first)
+//   pnpm msstore        (pnpm portable is done first)
 // To try it here, with Developer Mode on in Windows:
 //   Add-AppxPackage -Register release\Store\AppxManifest.xml
 // Name and publisher are given by Partner Center when the app's name is reserved

@@ -64,6 +64,8 @@ export async function buildApp(state: TreeState, opts: AppOptions = {}): Promise
   app.addHook("preHandler", (req, _reply, done) => writeAs(forReader(state.writing, req.raw), done));
   app.addHook("preSerialization", sayErrors);
   await app.register(compress, { threshold: 2048 });
+  // a file is sent as it is: one that is gzip already, like a .gpkg, was said to be packed once more, and came out empty
+  const asItIs = { compress: false } as const;
   const MOST_FILTERS = 200;
 
   app.get("/api/tree", async (req) => ({
@@ -575,7 +577,7 @@ export async function buildApp(state: TreeState, opts: AppOptions = {}): Promise
     }
   });
 
-  app.get<{ Params: { id: string }; Querystring: { v?: string } }>("/api/media/:id/file", async (req, reply) => {
+  app.get<{ Params: { id: string }; Querystring: { v?: string } }>("/api/media/:id/file", asItIs, async (req, reply) => {
     const m = state.tree.media.get(req.params.id);
     if (!m?.path) return reply.code(404).send({ error: "No file" });
     return reply.header("cache-control", req.query.v !== undefined ? "private, max-age=86400" : "private, no-cache").header("x-content-type-options", "nosniff").header("content-security-policy", "script-src 'none'").sendFile(m.path, state.store.mediaDir);
@@ -611,7 +613,7 @@ export async function buildApp(state: TreeState, opts: AppOptions = {}): Promise
     }
   });
   app.get("/api/exports", async () => state.exports());
-  app.get<{ Params: { name: string } }>("/api/exports/:name", async (req, reply) => {
+  app.get<{ Params: { name: string } }>("/api/exports/:name", asItIs, async (req, reply) => {
     const e = state.exports().find((x) => x.name === req.params.name);
     if (!e) return reply.code(404).send({ error: "No such export" });
     return reply.header("content-disposition", `attachment; filename*=UTF-8''${encodeURIComponent(e.name)}`).sendFile(e.name, state.exportDir);
@@ -673,7 +675,7 @@ export async function buildApp(state: TreeState, opts: AppOptions = {}): Promise
     return orRefuse(reply, () => backups.restore(file, from));
   });
   app.delete<{ Params: { file: string } }>("/api/backups/:file", async (req, reply) => orRefuse(reply, () => { backups.remove(req.params.file); return { ok: true }; }));
-  app.get<{ Params: { file: string } }>("/api/backups/:file/download", async (req, reply) => {
+  app.get<{ Params: { file: string } }>("/api/backups/:file/download", asItIs, async (req, reply) => {
     try {
       const b = backups.download(req.params.file);
       return reply.header("content-disposition", `attachment; filename="${b.file}"`).sendFile(b.file, b.dir);
