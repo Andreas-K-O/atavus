@@ -28,7 +28,7 @@ Settings go in a file `.env` beside `compose.yaml`:
 ```
 ATAVUS_PORT=5181        # the port to open it on
 TZ=Europe/London      # your time zone, for the names of exports
-ATAVUS_VERSION=latest   # or one version, such as 0.1.0-test.11, to stay on it
+ATAVUS_VERSION=latest   # or one version, such as 0.1.0-test.14, to stay on it
 ```
 
 ### From the code
