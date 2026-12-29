@@ -1,4 +1,4 @@
-# Atavus
+# <img src="apps/web/public/icon.svg" width="40" height="40" align="top" alt=""> Atavus
 
 **Your family's story, on your own computer.**
 
