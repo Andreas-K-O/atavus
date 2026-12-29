@@ -29,6 +29,10 @@ msgstr ""
 msgid "Get the source code"
 msgstr ""
 
+#: apps/web/src/About.tsx
+msgid "Version {version}"
+msgstr ""
+
 #: apps/web/src/App.tsx
 msgid "Loading tree…"
 msgstr ""
@@ -7145,6 +7149,12 @@ msgstr ""
 #: apps/api/src/tree-state.ts
 msgid "Choose at least one."
 msgstr ""
+
+#: apps/web/src/ManySuggestions.tsx
+msgid "Approve {n} suggestion"
+msgid_plural "Approve {n} suggestions"
+msgstr[0] ""
+msgstr[1] ""
 
 #: apps/web/src/ManySuggestions.tsx
 msgid "Approve {n}"

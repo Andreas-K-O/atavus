@@ -256,28 +256,6 @@ importers:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@22.20.8)(vite@8.4.4(@types/node@22.20.8)(esbuild@0.28.2)(tsx@4.23.16))
 
-  apps/spike:
-    dependencies:
-      '@atavus/gedcom':
-        specifier: workspace:*
-        version: link:../../packages/gedcom
-      '@atavus/layout':
-        specifier: workspace:*
-        version: link:../../packages/layout
-      '@atavus/model':
-        specifier: workspace:*
-        version: link:../../packages/model
-      '@atavus/treeview':
-        specifier: workspace:*
-        version: link:../../packages/treeview
-    devDependencies:
-      typescript:
-        specifier: ^7.0.2
-        version: 7.1.2
-      vite:
-        specifier: ^8.0.0
-        version: 8.4.4(@types/node@22.20.8)(esbuild@0.28.2)(tsx@4.23.16)
-
   apps/web:
     dependencies:
       '@atavus/geo':

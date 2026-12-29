@@ -54,7 +54,7 @@ Some embedded details worth knowing:
   record about them, never a portrait by itself.
 - **Links to others** (`Person.links`): a neighbour, an employer, a friend. Kept on
   one of the two and shown on both profiles, never in the tree.
-- **Private** (`private`) can be on a person, a fact, a note or a photo. The server leaves
+- **Private** (`private`) can be on a person, a fact, a detail, a note, a photo, a source or a place. The server leaves
   those out of what people who can only look are sent.
 - **Tags** (`Person.tags`) are only names: a tag exists as long as someone has it.
   They are working notes, left out of what people who can only look are sent.
@@ -84,7 +84,7 @@ point at families the person isn't in.
 `refs.ts` (`mapRefs`) is the single place that knows every link field of every
 record type. Everything that needs links goes through it: the index, the
 checker, deleting ("this place is still used by 12 events"), merging (repoint
-every link from B to A, then delete B), and later the exporters.
+every link from B to A, then delete B) and the exporters.
 
 **Adding a link field:** add it to the type in `tree.ts` and to `mapRefs`. A
 guard (`undeclaredLinks`, run in the tests and after import) fails if a record
@@ -92,7 +92,7 @@ holds another record's id in a field `mapRefs` doesn't know.
 
 ## 5. The checker
 
-`checkTree` runs after every import, in tests, and later after edits.
+`checkTree` runs after every import, in the tests, and when someone opens Check the data.
 
 - **Errors** (the tree is broken): a link to a missing record, a duplicate id,
   the same person as both partners, a child listed twice, a person who is their

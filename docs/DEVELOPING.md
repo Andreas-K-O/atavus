@@ -3,12 +3,17 @@
 To just run the program, see [DOCKER.md](DOCKER.md). How records and links are
 stored is in [DATA-MODEL.md](DATA-MODEL.md).
 
+## What you need
+
+[Node](https://nodejs.org/) 22.13 or newer, and pnpm, which comes with it: `corepack enable`. The right version
+of pnpm is fetched by itself.
+
 ## Layout
 
 ```
-apps/api/          server: loads one tree folder, API, card photos, serves the built web app
+apps/api/          server: the folder with the trees, accounts, API, card photos, serves the built web app
 apps/web/          the app (React + Vite); its look is one file of tokens: src/themes/
-apps/spike/        speed prototype
+apps/desktop/      the program for Windows (Electron)
 packages/model/    data model, tree checker, layout graph, search, labels
 packages/store/    tree folder (SQLite + media), file import, cli
 packages/gedcom/   GEDCOM import and export, synthetic test-tree generator
@@ -48,7 +53,8 @@ Trees open when asked for and close when not used for half an hour.
 
 Edits are saved at once and can be undone (Ctrl+Z / Ctrl+Y, or History in
 the top bar). Before the first change of each hour the server copies the whole
-tree file to `<tree>/backups/` (the newest 12 are kept).
+tree file to `<tree>/backups/` (the newest 10 are kept, then one for
+each day and each month; Settings › Backups can change that).
 
 To try editing without touching the real tree, point `.env.scratch` at a copy
 (`ATAVUS_TREE=private-test/tree-scratch`) and run `pnpm --filter @atavus/api dev:scratch`
@@ -68,14 +74,12 @@ The user's trees are in a folder they choose the first time (`apps/desktop/src/h
 `ATAVUS_DATA` to another folder to try it without being asked. Made for Windows; Linux isn't tried yet.
 
 The ready-made Docker image is built by GitHub (`.github/workflows/docker.yml`) for ordinary
-PCs and ARM. A tag such as `v1.2.3` makes that version and `latest`; started by hand it makes
+PCs and ARM. A tag such as `v1.2.3` makes that version and `latest`, and must be the `version` in
+`package.json`, which Settings › About Atavus shows; started by hand it makes
 `edge`. It is published only if all tests pass and the image works on both.
 
 Electron has a browser in it, which needs its security updates: raise its version in
 `apps/desktop/package.json` before each release and at least every other month.
-
-The spike (`pnpm spike`) is the older prototype; it opens a GEDCOM in the
-browser only, nothing is uploaded.
 
 ## Private data
 

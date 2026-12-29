@@ -9,7 +9,7 @@ import { may } from "./me";
 import { createPortal } from "react-dom";
 import { useBackCloses } from "./back-forward";
 import { useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent } from "react";
-import { decimal, tn, t, compareText, type FamilyGraph, type MediaDetail, type MediaSummary, type MediaUse, type Region, type Turn, faceOfPlace, likelyInPhoto } from "@atavus/model";
+import { count, decimal, tn, t, compareText, type FamilyGraph, type MediaDetail, type MediaSummary, type MediaUse, type Region, type Turn, faceOfPlace, likelyInPhoto } from "@atavus/model";
 import { api, errorText, onTreeChange, type PhotoFaces } from "./api";
 import { HoldFocus } from "./focus";
 import { useUnsaved } from "./forms";
@@ -330,7 +330,7 @@ export function MediaPage({ graph, onFaces, onFolder, onClose, onPerson }: { gra
           <div className="mp-tools">
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("Filter by title or file name")} aria-label={t("Filter photos")} />
             <div className="seg" role="tablist">
-              {tabs.map(([k, l]) => <button key={k} role="tab" aria-selected={filter === k} className={filter === k ? "on" : ""} onClick={() => setFilter(k)}>{l} <span className="muted">{counts[k].toLocaleString()}</span></button>)}
+              {tabs.map(([k, l]) => <button key={k} role="tab" aria-selected={filter === k} className={filter === k ? "on" : ""} onClick={() => setFilter(k)}>{l} <span className="muted">{count(counts[k])}</span></button>)}
             </div>
           </div>
           {may.edit && filter === "missing" && counts.missing > 0 && <div><button onClick={onFolder}>{t("Add them from a folder…")}</button></div>}

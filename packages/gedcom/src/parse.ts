@@ -1,4 +1,4 @@
-// Minimal GEDCOM 5.5.1 reader for the spike: people, families,
+// Minimal GEDCOM 5.5.1 reader, for the tests: people, families,
 // names, sex, birth/death years, parent links and photo paths. Everything is
 // parsed into a generic record tree first, so the full importer can build on it.
 

@@ -61,7 +61,7 @@ living people" for them. The tree then says "Living" where someone living is,
 without name, dates, photos or notes; that happens on the server, so nothing
 about them is sent. Whoever can edit sees everyone.
 
-What you mark **private** (a person, a fact, a note, a photo) is only for those
+What you mark **private** (a person, a fact, a note, a photo, a source, a place) is only for those
 who can edit. The others don't get it, also when they see the living, and are
 not told that something is left out. A person the family hangs together by is
 shown to them without a name.
@@ -247,6 +247,9 @@ ATAVUS_OIDC_OWNERS=family-admins              # groups, with commas between; may
 ATAVUS_OIDC_EDITORS=
 ATAVUS_OIDC_VIEWERS=family
 ```
+
+The secret can also be in a file: give the container the file, and `ATAVUS_OIDC_CLIENT_SECRET_FILE`
+with its path in place of `ATAVUS_OIDC_CLIENT_SECRET`, both in `compose.override.yaml`.
 
 Someone in one of the groups gets an account by signing in and follows the
 group from then on for all trees. Someone in none of them can only use it with

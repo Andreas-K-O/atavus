@@ -39,5 +39,6 @@ const nameOf = (type: "region" | "language", code: string) => {
 export const countryName = (code: string) => nameOf("region", code);
 export const languageName = (code: string) => nameOf("language", code === "nb" ? "no" : code);
 
-/** For dates and times: that of the language, or what the browser is set to when it is English. */
-export const locale = () => (packCode() === "en" ? undefined : packCode());
+const browser = globalThis.navigator?.language, english = /^en-/i.test(browser) ? browser : "en-GB";
+/** For dates and times: that of the language. For English the browser's own kind, and British when it is set to another language. */
+export const locale = () => (packCode() === "en" ? english : packCode());

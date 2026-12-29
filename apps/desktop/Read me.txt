@@ -14,7 +14,10 @@ YOUR FAMILY TREES
   user folder is filled in, such as C:\Users\Anna\Atavus. Trees, photos and
   backups are all there, and stay when you replace or delete the program.
   To move them later: Settings, Manage trees, at the bottom.
-  Nothing is sent anywhere, unless you connect an AI app yourself (below).
+  Your trees are not sent anywhere, unless you connect an AI app yourself
+  (below). Atavus goes online only when you ask it to: to fetch a list of
+  places, or when you open a link. A link that searches another site for
+  someone holds their name, years and place.
   To move to another computer, close the program and copy that folder. Start
   Atavus there, and choose the copy when it asks.
   Don't keep it in OneDrive, Dropbox or on a network drive: a tree can be

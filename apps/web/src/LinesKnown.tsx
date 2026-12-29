@@ -3,7 +3,7 @@
 // number with something missing opens the list of who that is.
 
 import { lower } from "./words";
-import { tn, say, type Marked, t, msg } from "@atavus/model";
+import { count, tn, say, type Marked, t, msg } from "@atavus/model";
 import { useState } from "react";
 import type { AncestorLine, LinesKnown, WorthKind } from "@atavus/model";
 
@@ -37,7 +37,7 @@ export function LinesPage({ known, start, onLine, onList }: { known: LinesKnown;
           <span className="field-label">{t("Ancestors of {home}", { home: known.home })}</span>
           {known.lines.map((l) => (
             <button key={l.line} className={l.line === at.line ? "on" : ""} aria-current={l.line === at.line} onClick={() => { setLine(l.line); onLine(l.line); }}>
-              <span>{say(WHOSE[l.line])}{l.line && <span className="muted small"><br />{l.name ?? t("Not known")}</span>}</span><span className="muted">{l.known.toLocaleString()}</span>
+              <span>{say(WHOSE[l.line])}{l.line && <span className="muted small"><br />{l.name ?? t("Not known")}</span>}</span><span className="muted">{count(l.known)}</span>
             </button>
           ))}
         </div>

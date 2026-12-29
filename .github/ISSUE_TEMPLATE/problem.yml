@@ -1,0 +1,41 @@
+name: Something went wrong
+description: A mistake in the program, or something that doesn't work
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never attach a real family tree or a picture of one.** Everyone can read this. Show the problem in the example family instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you do, and what happened?
+      description: Step by step, so that it can be tried again. What did you expect instead?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: At the bottom of Settings › About Atavus. If it isn't there, the version you downloaded.
+      placeholder: 0.1.0-test.12
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: How do you run it?
+      options: [Windows, Docker, From the code]
+    validations:
+      required: true
+  - type: input
+    id: more
+    attributes:
+      label: Browser or system
+      description: If you think it matters, such as Firefox on a Mac, or a Raspberry Pi
+  - type: checkboxes
+    id: private
+    attributes:
+      label: No real family
+      options:
+        - label: There is no real family tree here, no picture of one, and no names of living people.
+          required: true

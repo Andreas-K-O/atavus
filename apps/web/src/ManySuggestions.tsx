@@ -22,7 +22,7 @@ export function ApproveMany({ rows, graph, heading, onClose, onDone }: { rows: S
     onDone();
   };
   return (
-    <Dialog title={t("Approve {n}", { n: rows.length })} wide readOnly={!!plan && !ready.length} saveLabel={plan ? t("Approve {n}", { n: chosen.length }) : t("Approve")} onClose={onClose} onSave={save}>
+    <Dialog title={tn(rows.length, "Approve {n} suggestion", "Approve {n} suggestions")} wide readOnly={!!plan && !ready.length} saveLabel={plan ? t("Approve {n}", { n: chosen.length }) : t("Approve")} onClose={onClose} onSave={save}>
       {error ? <p className="error" role="alert">{error}</p> : !plan ? <div className="spinner" /> : <>
         {ready.length > 0 && <section>
           <h3>{t("These go in as they were suggested")}</h3>
@@ -33,7 +33,7 @@ export function ApproveMany({ rows, graph, heading, onClose, onDone }: { rows: S
               <span><strong>{name(s)}</strong> · {heading(s)}
                 {SUGGESTION_WORDS.filter(([k]) => s[k]).map(([k, label]) => {
                   const to = k === "date" || k.endsWith("Date" /* not shown */) ? suggestedDate(s[k]!) : s[k]!, was = rel || k === "title" || k === "date" ? undefined : s.now[k];
-                  return <span key={k} className="sm-what">{say(label)}: {was && was !== to && <><s>{was}</s> → </>}<strong>{to}</strong>{was === to && <span className="muted">{t("(as now)")}</span>}</span>;
+                  return <span key={k} className="sm-what">{say(label)}: {was && was !== to && <><s>{was}</s> → </>}<strong>{to}</strong>{was === to && <span className="muted"> {t("(as now)")}</span>}</span>;
                 })}
                 {s.source && <span className="sm-what muted">{(s.file && s.kind !== "photo") ? t("Source: {list}, with a scan", { list: [s.source.id ? s.sourceTitle : s.source.title, s.source.page].filter(Boolean).join(", ") }) : t("Source: {list}", { list: [s.source.id ? s.sourceTitle : s.source.title, s.source.page].filter(Boolean).join(", ") })}</span>}
                 {!s.source && s.kind !== "photo" && <span className="sm-what muted">{s.text ? s.text.length > 160 ? t("No source. They write: {text}…", { text: s.text.slice(0, 160) }) : t("No source. They write: {text}", { text: s.text }) : t("No source")}</span>}

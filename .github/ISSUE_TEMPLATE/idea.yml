@@ -1,0 +1,20 @@
+name: An idea, or something hard to understand
+description: What would make Atavus easier or better
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The aim is a tree that is fast, easy to use and easy to read, so not everything will be added. [What is planned, and what isn't](https://github.com/Andreas-K-O/atavus/blob/main/docs/ROADMAP.md).
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to do, and what is in the way?
+    validations:
+      required: true
+  - type: checkboxes
+    id: private
+    attributes:
+      label: No real family
+      options:
+        - label: There is no real family tree here, no picture of one, and no names of living people.
+          required: true

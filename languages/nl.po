@@ -33,6 +33,10 @@ msgstr "Het komt zonder enige garantie, voor zover de wet dat toestaat."
 msgid "Get the source code"
 msgstr "De broncode ophalen"
 
+#: apps/web/src/About.tsx
+msgid "Version {version}"
+msgstr "Versie {version}"
+
 #: apps/web/src/App.tsx
 msgid "Loading tree…"
 msgstr "Stamboom laden…"
@@ -7149,6 +7153,12 @@ msgstr "Iemand die niet meer in de boom staat"
 #: apps/api/src/tree-state.ts
 msgid "Choose at least one."
 msgstr "Kies er minstens één."
+
+#: apps/web/src/ManySuggestions.tsx
+msgid "Approve {n} suggestion"
+msgid_plural "Approve {n} suggestions"
+msgstr[0] "{n} voorstel goedkeuren"
+msgstr[1] "{n} voorstellen goedkeuren"
 
 #: apps/web/src/ManySuggestions.tsx
 msgid "Approve {n}"

@@ -19,7 +19,7 @@ COPY packages/treeview/package.json packages/treeview/
 
 # the web app, and all tools: also what the tests run in (--target build)
 FROM base AS build
-RUN pnpm install --frozen-lockfile --filter '!@atavus/spike'
+RUN pnpm install --frozen-lockfile
 COPY . .
 RUN pnpm build
 

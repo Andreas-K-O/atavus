@@ -9,6 +9,7 @@ compose.override.yaml
 .DS_Store
 Thumbs.db
 .vscode/*
+.claude/
 !.vscode/extensions.json
 
 # Real family data (GEDCOM, Gramps exports, photos, tree databases): NEVER committed.

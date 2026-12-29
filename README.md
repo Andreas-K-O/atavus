@@ -60,7 +60,6 @@ This one wants to be the easy one *and* the one that is yours.
 - How complete each line is, what to look for next, and a to-do list, also on
   paper to take to an archive
 - Links that search FamilySearch, Geni, WikiTree and other sites for a person
-- How any two people are related
 - Checks for impossible dates, duplicates and broken data
 - Filters you put together yourself, such as "born in York before 1850, without a source", kept under a name
 - Tags of your own on people
@@ -190,6 +189,10 @@ services:
     volumes:
       - atavus-data:/data
     stop_grace_period: 1m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
 
 volumes:
   atavus-data:

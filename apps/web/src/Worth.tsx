@@ -3,7 +3,7 @@
 // their profile; how it went there decides which of the lists they are in.
 
 import { useEffect, useState } from "react";
-import { say, type Marked, t, tn, msg,
+import { count as num, say, type Marked, t, tn, msg,
   dateText, displayName, parseDateInput, WORTH_FROM, WORTH_GROUPS, WORTH_KINDS, WORTH_VIEWS, worthKey, worthTodo, years,
   type AncestorLine, type FamilyGraph, type LinesKnown, type WorthGroup, type WorthKind, type WorthPage as Found, type WorthRow, type WorthView,
 } from "@atavus/model";
@@ -60,20 +60,20 @@ export function WorthPage({ graph, onClose, onPerson, onReport }: { graph: Famil
             <div>
               <span className="field-label">{t("Missing")}</span>
               {keys(WORTH_KINDS).map(([k, label]) => (
-                <button key={k} className={k === ask.kind ? "on" : ""} aria-current={k === ask.kind} onClick={() => turn({ kind: k, group: undefined })}><span>{label}</span><span className="muted">{data.kinds[k].toLocaleString()}</span></button>
+                <button key={k} className={k === ask.kind ? "on" : ""} aria-current={k === ask.kind} onClick={() => turn({ kind: k, group: undefined })}><span>{label}</span><span className="muted">{num(data.kinds[k])}</span></button>
               ))}
             </div>
             {ask.line === undefined && <div>
               <span className="field-label">{t("Who")}</span>
-              <button className={!ask.group ? "on" : ""} aria-current={!ask.group} onClick={() => turn({ group: undefined })}><span>{t("Everyone")}</span><span className="muted">{data.kinds[ask.kind].toLocaleString()}</span></button>
+              <button className={!ask.group ? "on" : ""} aria-current={!ask.group} onClick={() => turn({ group: undefined })}><span>{t("Everyone")}</span><span className="muted">{num(data.kinds[ask.kind])}</span></button>
               {keys(WORTH_GROUPS).filter(([g]) => data.groups[g] || g === ask.group).map(([g, label]) => (
-                <button key={g} className={g === ask.group ? "on" : ""} aria-current={g === ask.group} onClick={() => turn({ group: g })}><span>{label}</span><span className="muted">{data.groups[g].toLocaleString()}</span></button>
+                <button key={g} className={g === ask.group ? "on" : ""} aria-current={g === ask.group} onClick={() => turn({ group: g })}><span>{label}</span><span className="muted">{num(data.groups[g])}</span></button>
               ))}
             </div>}
           </nav>
           <section>
             <div className="seg" role="group" aria-label={t("Which list")}>
-              {keys(WORTH_VIEWS).map(([v, label]) => <button key={v} className={v === ask.view ? "on" : ""} aria-pressed={v === ask.view} onClick={() => turn({ view: v, group: undefined })}>{label} <span className="muted">{data.views[v].toLocaleString()}</span></button>)}
+              {keys(WORTH_VIEWS).map(([v, label]) => <button key={v} className={v === ask.view ? "on" : ""} aria-pressed={v === ask.view} onClick={() => turn({ view: v, group: undefined })}>{label} <span className="muted">{num(data.views[v])}</span></button>)}
             </div>
             {!data.rows.length && <p className="muted">{say(NONE[ask.view])}</p>}
             <ul className="ck-list">

@@ -33,6 +33,10 @@ msgstr "Il est fourni sans aucune garantie, dans la mesure permise par la loi."
 msgid "Get the source code"
 msgstr "Obtenir le code source"
 
+#: apps/web/src/About.tsx
+msgid "Version {version}"
+msgstr "Version {version}"
+
 #: apps/web/src/App.tsx
 msgid "Loading tree…"
 msgstr "Chargement de l’arbre…"
@@ -7149,6 +7153,12 @@ msgstr "Quelqu’un qui n’est plus dans l’arbre"
 #: apps/api/src/tree-state.ts
 msgid "Choose at least one."
 msgstr "Choisissez-en au moins une."
+
+#: apps/web/src/ManySuggestions.tsx
+msgid "Approve {n} suggestion"
+msgid_plural "Approve {n} suggestions"
+msgstr[0] "Approuver {n} suggestion"
+msgstr[1] "Approuver {n} suggestions"
 
 #: apps/web/src/ManySuggestions.tsx
 msgid "Approve {n}"

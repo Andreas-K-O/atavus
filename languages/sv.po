@@ -33,6 +33,10 @@ msgstr "Det kommer utan någon garanti, så långt lagen tillåter."
 msgid "Get the source code"
 msgstr "Hämta källkoden"
 
+#: apps/web/src/About.tsx
+msgid "Version {version}"
+msgstr "Version {version}"
+
 #: apps/web/src/App.tsx
 msgid "Loading tree…"
 msgstr "Läser in trädet…"
@@ -7149,6 +7153,12 @@ msgstr "Någon som inte finns i trädet längre"
 #: apps/api/src/tree-state.ts
 msgid "Choose at least one."
 msgstr "Välj minst en."
+
+#: apps/web/src/ManySuggestions.tsx
+msgid "Approve {n} suggestion"
+msgid_plural "Approve {n} suggestions"
+msgstr[0] "Godkänn {n} förslag"
+msgstr[1] "Godkänn {n} förslag"
 
 #: apps/web/src/ManySuggestions.tsx
 msgid "Approve {n}"

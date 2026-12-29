@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { t } from "@atavus/model";
+import { version } from "../../../package.json";
 import { ToolPage } from "./Menus";
 import { rich } from "./words";
 
@@ -19,6 +20,7 @@ export function AboutPage({ onClose }: { onClose: () => void }) {
       <p>{t("The licence is about the program only. Your trees, photos and reports are yours.")}</p>
       <p>{t("It comes without any guarantee, as far as the law allows.")}</p>
       <p><a className="button" href={SOURCE} target="_blank" rel="noopener noreferrer">{t("Get the source code")}</a></p>
+      <p className="muted small">{t("Version {version}", { version })}</p>
       <p className="muted small">© 2026 Andreas</p>{/* not shown */}
       </div>
     </ToolPage>

@@ -189,18 +189,18 @@ describe("full GEDCOM import", () => {
     expect(report.unmapped).toEqual({ "INDI._CUSTOM": 1 });
   });
 
-  it("gives the same graph as the spike reader on a synthetic tree", () => {
+  it("gives the same graph as the small reader on a synthetic tree", () => {
     const ged = syntheticGedcom({ persons: 3000, seed: 7 });
     const { tree: t, report: r, idOf: ids } = importGedcom(ged);
     for (const c of r.checks) expect(c.imported, c.what).toBe(c.inFile);
     const full = graphFromTree(t);
-    const spike = parseGedcom(ged).graph;
-    expect(full.persons.size).toBe(spike.persons.size);
+    const small = parseGedcom(ged).graph;
+    expect(full.persons.size).toBe(small.persons.size);
     const back = new Map([...ids].filter(([k]) => k.startsWith("INDI:")).map(([k, v]) => [v, k.slice(5)]));
     const fback = new Map([...ids].filter(([k]) => k.startsWith("FAM:")).map(([k, v]) => [v, k.slice(4)]));
     let checked = 0;
     for (const p of full.persons.values()) {
-      const s = spike.persons.get(back.get(p.id)!)!;
+      const s = small.persons.get(back.get(p.id)!)!;
       expect([p.given, p.surname, p.sex, p.birth, p.death, p.deceased]).toEqual([s.given, s.surname, s.sex, s.birth, s.death, s.deceased]);
       expect(p.childOf.map((f) => fback.get(f))).toEqual(s.childOf);
       checked++;

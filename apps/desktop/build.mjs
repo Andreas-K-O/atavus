@@ -14,7 +14,7 @@ import { pack } from "../api/portable/pack.mjs";
 
 const NAME = "Atavus", here = dirname(fileURLToPath(import.meta.url)), root = resolve(here, "../.."), web = join(root, "apps/web");
 const api = createRequire(join(root, "apps/api/package.json")), sharp = api("sharp"), { build } = api("esbuild");
-const { version } = JSON.parse(readFileSync(join(here, "package.json"), "utf8"));
+const { version } = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
 const electron = dirname(createRequire(import.meta.url).resolve("electron")), from = join(electron, "dist"), out = join(root, "release", NAME), app = join(out, "resources/app"), windows = process.platform === "win32";
 if (process.platform === "darwin") throw new Error("Not made for a Mac yet: there it has to become an .app.");
 if (!existsSync(join(web, "dist/index.html"))) throw new Error("Build the web app first: pnpm build");
@@ -67,7 +67,7 @@ function versionOf(texts) {
     body.writeUInt16LE(body.length, 0); body.writeUInt16LE(text ? v.length / 2 : v.length, 2); body.writeUInt16LE(text ? 1 : 0, 4);
     return body;
   };
-  const n = version.split(".").map(Number), fixed = Buffer.alloc(52), none = Buffer.alloc(0);
+  const n = version.split("-")[0].split(".").map(Number), fixed = Buffer.alloc(52), none = Buffer.alloc(0);
   [0xfeef04bd, 0x10000, (n[0] << 16) | n[1], n[2] << 16, (n[0] << 16) | n[1], n[2] << 16, 0x3f, 0, 0x40004, 1].forEach((x, i) => fixed.writeUInt32LE(x >>> 0, 4 * i));
   return block("VS_VERSION_INFO", fixed, false, [
     block("StringFileInfo", none, true, [block("040904b0", none, true, Object.entries(texts).map(([k, v]) => block(k, v, true)))]),

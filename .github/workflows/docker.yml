@@ -11,6 +11,13 @@ on:
 
 permissions: {}
 
+env:
+  # what a build says about itself holds what GitHub knows of who started it, also their e-mail
+  # address, and everyone can read the log: so it isn't written down, and no record of it is kept
+  BUILDX_METADATA_PROVENANCE: "false"
+  DOCKER_BUILD_SUMMARY: "false"
+  DOCKER_BUILD_RECORD_UPLOAD: "false"
+
 concurrency:
   group: docker-${{ github.ref }}
 
@@ -31,6 +38,9 @@ jobs:
       # others' steps are named by commit, so that they can't change by themselves
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
+      - name: The tag is the version the program shows
+        if: github.ref_type == 'tag'
+        run: test "v$(jq -r .version package.json)" = "$GITHUB_REF_NAME"
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
       - name: Build what the tests run in
         run: docker buildx build --target build --load -t atavus:build .
