@@ -240,6 +240,16 @@ in [docs/DEVELOPING.md](docs/DEVELOPING.md), and what may come next in
 tree or a picture of one:** it has details about living people. Show the problem
 in the example family instead.
 
+## Made with AI
+
+Atavus is made by one person with help from an AI. The ideas and decisions are
+human. Most of the code, the texts and the translations are written by Claude.
+
+Every version is tested automatically before it is published, but mistakes can still slip
+through. Keep backups, and tell if something is wrong.
+
+The program itself doesn't send your tree to any AI unless you connect one yourself.
+
 ## Thanks to
 
 - [GeoNames](https://www.geonames.org/) for place names (CC BY 4.0)
