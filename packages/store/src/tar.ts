@@ -3,6 +3,7 @@
 // `onFile` as one buffer; a Gramps package holds photos of a few MB at most.
 
 import { createReadStream, createWriteStream } from "node:fs";
+import { pipeline } from "node:stream";
 import { createGunzip, createGzip } from "node:zlib";
 
 export interface TarEntry {
@@ -49,11 +50,19 @@ export async function readTar(file: string, onFile: (e: TarEntry) => void | Prom
   const head = await new Promise<Buffer>((resolve, reject) => {
     const s = createReadStream(file, { start: 0, end: 1 });
     const parts: Buffer[] = [];
-    s.on("data", (d) => parts.push(d as Buffer)).on("end", () => resolve(Buffer.concat(parts))).on("error", reject);
+    s.on("data", (d) => parts.push(d as Buffer)).on("close", () => resolve(Buffer.concat(parts))).on("error", reject);
   });
   const raw = createReadStream(file, { highWaterMark: 1 << 20 });
-  const stream = head[0] === 0x1f && head[1] === 0x8b ? raw.pipe(createGunzip({ chunkSize: 1 << 20 })) : raw;
+  // pipeline, not pipe: an error on the one side ends the other too
+  const stream = head[0] === 0x1f && head[1] === 0x8b ? pipeline(raw, createGunzip({ chunkSize: 1 << 20 }), () => {}) : raw;
+  try { await readEntries(stream, onFile, () => onRead?.(raw.bytesRead)); } finally {
+    // reading stops at the end mark, before the end of the file. Windows can't replace a file that is still open
+    raw.destroy();
+    if (!raw.closed) await new Promise<void>((r) => raw.once("close", () => r()).on("error", () => {})); // stopping early is no error here
+  }
+}
 
+async function readEntries(stream: AsyncIterable<Buffer>, onFile: (e: TarEntry) => void | Promise<void>, onRead: () => void): Promise<void> {
   let buf: Buffer = Buffer.alloc(0);
   let longName: string | undefined;
   let pax: Record<string, string> = {};
@@ -73,8 +82,8 @@ export async function readTar(file: string, onFile: (e: TarEntry) => void | Prom
     }
   };
 
-  for await (const chunk of stream as AsyncIterable<Buffer>) {
-    onRead?.(raw.bytesRead);
+  for await (const chunk of stream) {
+    onRead();
     buf = buf.length ? Buffer.concat([buf, chunk]) : chunk;
     let off = 0;
     while (true) {
@@ -122,11 +131,12 @@ export class TarGzWriter {
   constructor(readonly file: string) {
     this.out = createWriteStream(file);
     this.gz.pipe(this.out);
-    this.done = new Promise((res, rej) => { this.out.on("finish", () => res()); this.out.on("error", rej); this.gz.on("error", rej); });
+    this.done = new Promise((res, rej) => { this.out.on("error", rej); this.gz.on("error", rej); this.out.on("close", () => res()); });
+    this.done.catch(() => {}); // it is told by add() and close(). Without this, an error before then would stop the whole program
   }
 
   private async push(b: Buffer) {
-    if (!this.gz.write(b)) await new Promise<void>((r) => this.gz.once("drain", () => r()));
+    if (!this.gz.write(b)) await Promise.race([new Promise<void>((r) => this.gz.once("drain", () => r())), this.done]);
   }
 
   private header(name: string, size: number, type: string, mtime: number): Buffer {
