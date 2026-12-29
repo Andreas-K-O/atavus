@@ -263,6 +263,11 @@ The program itself doesn't send your tree to any AI unless you connect one yours
   program's own is modelled on
 - the makers of the fonts, all under the SIL Open Font License
 
+## Support Atavus
+
+Atavus is free, and everything in it works whether you give or not. If you
+like it, you can [give a small amount on Ko-fi](https://ko-fi.com/andreasko).
+
 ## Licence
 
 Atavus is free software under the [GNU Affero General Public License](LICENSE),
