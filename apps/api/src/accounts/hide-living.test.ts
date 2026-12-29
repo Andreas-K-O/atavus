@@ -126,7 +126,8 @@ function questions(t: Tree, suggested: string[]): Map<string, string[]> {
 }
 /** Without the fonts and pictures in a page: in so many letters there is always a "zq" somewhere. */
 // not the program a saved chart brings along, which is the same for everyone and has words like "adopted"; what is in the chart is beside it, and stays
-const readable = (body: string) => body.replace(/<script type="module">[^]*?<\/script>/g, "").replace(/[A-Za-z0-9+/]{200,}={0,2}/g, "");
+// and not the time something was changed, in milliseconds, nor a made-up id: there is a 1977 in some of those
+const readable = (body: string) => body.replace(/<script type="module">[^]*?<\/script>/g, "").replace(/\b1[78]\d{11}\b|\b[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}\b/g, "").replace(/[A-Za-z0-9+/]{200,}={0,2}/g, "");
 const SECRET = /zq|1977|adopted|xj/i, PRIVATE = /xj|"private"/i;
 
 describe("someone who may not see the living", () => {

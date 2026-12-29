@@ -212,14 +212,16 @@ export class Trees {
       for (const [id, dir] of this.dirs()) {
         if (this.closed) return;
         try {
-          const open = this.entries.get(id)?.tree;
+          const open = () => this.entries.get(id)?.tree; // asked again each time: it may close by itself meanwhile
           const c = readBackupConfig(dir), mark = () => this.peek(dir).changedAt;
-          if (open ? open.backups.due(at) : copyDue(c, mark, at)) {
+          const now = open();
+          if (now ? now.backups.due(at) : copyDue(c, mark, at)) {
             const { tree, done } = await this.use(id, "server");
             try { await tree.backups.startCopy(); } finally { done(); }
           }
           // after the copy: the newest one is what is tried
-          if (open ? open.backups.testDue(at) : testDue(readBackupConfig(dir), listBackups({ dir })[0]?.file, mark, at)) {
+          const then = open();
+          if (then ? then.backups.testDue(at) : testDue(readBackupConfig(dir), listBackups({ dir })[0]?.file, mark, at)) {
             const { tree, done } = await this.use(id, "server");
             try { await tree.backups.test(); } finally { done(); }
           }
