@@ -26,6 +26,7 @@ import type { ProfileSection } from "./PersonActions";
 import { ProfilePage } from "./ProfilePage";
 import { askPanel } from "./forms";
 import { DraftNote, LanguageChoice, useLanguages } from "./LanguageChoice";
+import { DONATE } from "./donate";
 import { locale, lower } from "./words";
 import { KeysDialog, typing, useTreeKeys } from "./Keys";
 import { CardMenu, type CardSpot } from "./CardMenu";
@@ -439,6 +440,7 @@ function TreeScreen({ info: initialInfo, graph: initialGraph, settings: initialS
           {may.phone ? <button className={listPage === "phone-menu" ? "on" : ""} onClick={() => (listPage === "phone-menu" ? closeList() : openItem("phone-menu"))}>☰ {t("Menu")}</button> : <>
             <button className={section === "library" || (listPage === "library" && !page) ? "on" : ""} onClick={() => (listPage === "library" && !page ? closeList() : (setAbout(undefined), openLibrary()))}>☰ {t("Lists & charts")}</button>
             <button className={section === "settings" ? "on" : ""} onClick={() => (section === "settings" ? closeList() : openItem(lastSetting.current ?? firstSetting()))}>⚙ {t("Settings")}</button>
+            {DONATE && may.edit && <a className="button bar-give" href={DONATE} target="_blank" rel="noopener noreferrer" title={`${t("Donate…")} ${t("Opens a page in your browser")}`} aria-label={t("Donate…")}>♡</a>}
             {me.user && !me.user.guest && <button className="li-me" title={t("Signed in as {name}", { name: me.user.name })} aria-label={t("My account")} onClick={() => openItem("account")}>{[...me.user.name][0]!.toUpperCase()}</button>}
           </>}
         </div>

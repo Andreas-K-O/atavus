@@ -38,6 +38,20 @@ msgid "Privacy policy"
 msgstr "Datenschutzerklärung"
 
 #: apps/web/src/About.tsx
+msgid "If you like Atavus, you can give a small amount. It is voluntary, and everything works the same without."
+msgstr "Wenn Ihnen Atavus gefällt, können Sie einen kleinen Betrag geben. Das ist freiwillig, und ohne funktioniert alles genauso."
+
+#: apps/web/src/About.tsx
+#: apps/web/src/App.tsx
+msgid "Donate…"
+msgstr "Spenden…"
+
+#: apps/web/src/About.tsx
+#: apps/web/src/App.tsx
+msgid "Opens a page in your browser"
+msgstr "Öffnet eine Seite im Browser"
+
+#: apps/web/src/About.tsx
 msgid "Version {version}"
 msgstr "Version {version}"
 
@@ -7916,8 +7930,8 @@ msgstr "Die Lizenz, und wo der Quellcode ist"
 
 #: apps/web/src/Menus.tsx
 msgctxt "words to search by"
-msgid "license copyright agpl open source code github version privacy"
-msgstr "lizenz urheberrecht agpl open source quellcode github version datenschutz"
+msgid "license copyright agpl open source code github version privacy donate support give"
+msgstr "lizenz urheberrecht agpl open source quellcode github version datenschutz spende spenden unterstützen"
 
 #: apps/web/src/Menus.tsx
 #: apps/web/src/Trees.tsx

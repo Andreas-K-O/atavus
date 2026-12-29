@@ -24,6 +24,7 @@ a { color: var(--accent); }
 .bar .title strong { font: 600 calc(16px * var(--type-scale)) var(--font-head); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 260px; }
 .bar .title .muted { font-size: var(--small); }
 .bar .tools { display: flex; gap: 6px; margin-left: auto; }
+.bar .bar-give { padding-block: 0; font-size: 1.35em; line-height: 1; background: var(--surface); }
 .body { flex: 1; min-height: 0; display: flex; }
 .tree { flex: 1; min-width: 0; }
 
@@ -1362,3 +1363,4 @@ html[data-still="yes"] :is(.spinner, .work-ring) { animation-duration: 4s; }
 .as-tools thead th { font-size: var(--small); font-weight: 500; color: var(--ink-soft); }
 .about { max-width: 68ch; line-height: 1.55; }
 .about p { margin: 0 0 12px; }
+.about .about-give { margin-top: 8px; }
