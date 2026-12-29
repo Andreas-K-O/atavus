@@ -34,6 +34,10 @@ msgid "Get the source code"
 msgstr "Hämta källkoden"
 
 #: apps/web/src/About.tsx
+msgid "Privacy policy"
+msgstr "Integritetspolicy"
+
+#: apps/web/src/About.tsx
 msgid "Version {version}"
 msgstr "Version {version}"
 
@@ -7912,8 +7916,8 @@ msgstr "Licensen, och var källkoden finns"
 
 #: apps/web/src/Menus.tsx
 msgctxt "words to search by"
-msgid "license copyright agpl open source code github version"
-msgstr "licens upphovsrätt agpl öppen källkod github version"
+msgid "license copyright agpl open source code github version privacy"
+msgstr "licens upphovsrätt agpl öppen källkod github version integritet"
 
 #: apps/web/src/Menus.tsx
 #: apps/web/src/Trees.tsx

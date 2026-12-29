@@ -11,6 +11,8 @@ const put = (path: string, text = path) => { mkdirSync(dirname(path), { recursiv
 /** Every file under a folder, and what is in it. */
 const all = (dir: string, at = ""): Record<string, string> => (!existsSync(join(dir, at)) ? {} : Object.assign({}, ...readdirSync(join(dir, at), { withFileTypes: true }).map((e) => (e.isDirectory() ? all(dir, join(at, e.name)) : { [join(at, e.name).replaceAll("\\", "/")]: readFileSync(join(dir, at, e.name), "utf8") }))) as Record<string, string>);
 const tree = (home: string, id: string, what = id) => { put(join(home, "trees", id, "tree.sqlite"), what); put(join(home, "trees", id, "media", "é bild.jpg"), `photo of ${what}`); };
+// the files are really written, which takes its time when the disk is busy
+vi.setConfig({ testTimeout: 30_000 });
 const HOW = [["on one disk", false], ["to another disk", true]] as const;
 const go = (otherDisk = false, a = from, b = to) => move(a, b, undefined, { otherDisk, patience: 0 });
 

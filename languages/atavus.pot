@@ -30,6 +30,10 @@ msgid "Get the source code"
 msgstr ""
 
 #: apps/web/src/About.tsx
+msgid "Privacy policy"
+msgstr ""
+
+#: apps/web/src/About.tsx
 msgid "Version {version}"
 msgstr ""
 
@@ -7908,7 +7912,7 @@ msgstr ""
 
 #: apps/web/src/Menus.tsx
 msgctxt "words to search by"
-msgid "license copyright agpl open source code github version"
+msgid "license copyright agpl open source code github version privacy"
 msgstr ""
 
 #: apps/web/src/Menus.tsx

@@ -228,6 +228,7 @@ Keep your old file until you have looked through it.
 - The program is in English and Norwegian, with drafts of Swedish, Danish, German,
   Dutch, French, Spanish, Portuguese (Brazil) and Italian. More languages can be
   added, one text file for each: see [docs/LANGUAGES.md](docs/LANGUAGES.md).
+- What Atavus keeps, and the few times it goes online: [docs/PRIVACY.md](docs/PRIVACY.md).
 - Phones can be used to look at the tree. Editing needs a bigger screen.
 - Charts and the map can't be read out by a screen reader yet; the reports can.
 

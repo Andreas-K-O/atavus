@@ -72,7 +72,7 @@ const SETTINGS: MenuGroup[] = [
     { id: "look", label: msg("Look"), hint: msg("Language, theme, font, text size and movement"), words: msg("language translation translate large bigger letters zoom appearance theme font dark night colours movement motion animation smooth", "words to search by") },
     { id: "place-lists", label: msg("Place lists"), hint: msg("Used to find places on the map"), words: msg("countries download", "words to search by") },
     { id: "search-sites", label: msg("Search sites"), hint: msg("Where to search for someone on the internet"), words: msg("online records ancestry familysearch myheritage geni matches links other sites", "words to search by") },
-    { id: "about", label: msg("About Atavus"), hint: msg("The licence, and where the source code is"), words: msg("license copyright agpl open source code github version", "words to search by") },
+    { id: "about", label: msg("About Atavus"), hint: msg("The licence, and where the source code is"), words: msg("license copyright agpl open source code github version privacy", "words to search by") },
   ] },
 ];
 /** Not on a page of their own list: found by searching, or opened from somewhere else. */
