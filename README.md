@@ -14,11 +14,13 @@ all together as a tree you can wander around in and keep.
 
 ## Why another one?
 
-Because you usually have to choose. The websites are lovely to use, but your
-family lives on someone else's server, often behind a subscription. The programs
-that keep everything at home can hold every detail, but take a while to learn.
+I wanted a family tree program that suited the way I work, and couldn't quite find
+one. The websites are lovely to use, but your family lives on someone else's
+server, often behind a subscription. The programs that keep everything at home can
+hold every detail, but take a while to learn.
 
-This one wants to be the easy one *and* the one that is yours.
+So I started on a small tool for my own tree. It grew into something much larger,
+and now I want to share it. It tries to be the easy one *and* the one that is yours:
 
 - **It stays at home.** No subscription, no advertising, no DNA kits. It works
   without the internet and goes online only when you ask it to.
