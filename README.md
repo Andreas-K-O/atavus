@@ -242,7 +242,7 @@ in the example family instead.
 
 ## Made with AI
 
-Atavus is made by one person with help from an AI. The ideas and decisions are
+Atavus is made by one person with help from Claude Code. The ideas and decisions are
 human. Most of the code, the texts and the translations are written by Claude.
 
 Every version is tested automatically before it is published, but mistakes can still slip
