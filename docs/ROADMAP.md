@@ -12,7 +12,7 @@ promise and there are no dates.
 
 ## Later, perhaps
 
-- The Microsoft Store so that Windows doesn't warn about the program: see [STORE.md](STORE.md)
+- The Microsoft Store so that Windows doesn't warn about the program
 - A version for Mac when there is someone with a Mac to test it
 - Looking for matches on open genealogy sites
 - Places through time: which parish or county a farm belonged to when something happened
