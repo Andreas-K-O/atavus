@@ -1,8 +1,8 @@
 {
-  "name": "Atavus.Test",
-  "publisher": "CN=00000000-0000-0000-0000-000000000000",
+  "name": "Andreas-K-O.Atavus",
+  "publisher": "CN=B1E2BA03-27A8-4CF2-B988-ED54C2A75A59",
   "title": "Atavus",
-  "publisherTitle": "Atavus",
+  "publisherTitle": "Andreas-K-O",
   "description": "Your family tree, on your own computer",
-  "version": "1.0.5.0"
+  "version": "1.0.13.0"
 }
