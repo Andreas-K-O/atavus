@@ -8,7 +8,7 @@ all together as a tree you can wander around in and keep.
 
 *Atavus* is Latin for a distant forefather.
 
-**[Download for Windows](../../releases)** · **[Set it up with Docker](#on-a-home-server-or-any-computer-with-docker)**
+**[Try the demo](https://atavus.andreasolsen.no)** · **[Download for Windows](../../releases)** · **[Set it up with Docker](#on-a-home-server-or-any-computer-with-docker)**
 
 ![The tree, with a summary of the person you have chosen](docs/images/tree.png)
 
